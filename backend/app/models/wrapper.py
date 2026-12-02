@@ -27,18 +27,87 @@ def set_completion_fn(fn: CompletionFn | None) -> None:
     _completion_fn = fn
 
 
-def _get_completion_fn() -> CompletionFn:
-    if _completion_fn is not None:
-        return _completion_fn
-    from litellm import acompletion
+_PROVIDER_BASE_URLS = {
+    "groq": "https://api.groq.com/openai/v1",
+    "mistral": "https://api.mistral.ai/v1",
+    "openai": "https://api.openai.com/v1",
+}
 
-    return acompletion
+_PROVIDER_ENV = {
+    "groq": "GROQ_API_KEY",
+    "mistral": "MISTRAL_API_KEY",
+    "openai": "OPENAI_API_KEY",
+}
+
+_clients: dict[str, Any] = {}
 
 
 def _provider_key(model: str) -> str:
     if "/" in model:
         return model.split("/", 1)[0]
     return model
+
+
+def _split_model(model: str) -> tuple[str, str]:
+    """Map LiteLLM-style `provider/model` ids to OpenAI-compatible client calls."""
+    if "/" not in model:
+        return "openai", model
+    provider, rest = model.split("/", 1)
+    return provider, rest
+
+
+def _get_client(provider: str):
+    import os
+
+    from openai import AsyncOpenAI
+
+    if provider in _clients:
+        return _clients[provider]
+    if provider not in _PROVIDER_BASE_URLS:
+        raise ValueError(f"Unsupported provider '{provider}'")
+    api_key = os.getenv(_PROVIDER_ENV[provider], "")
+    client = AsyncOpenAI(
+        api_key=api_key or "missing-key",
+        base_url=_PROVIDER_BASE_URLS[provider],
+    )
+    _clients[provider] = client
+    return client
+
+
+async def _openai_compatible_completion(
+    *,
+    model: str,
+    messages: list[dict[str, Any]],
+    temperature: float,
+    **extra: Any,
+) -> Any:
+    provider, model_id = _split_model(model)
+    client = _get_client(provider)
+    # Drop LiteLLM-only knobs that OpenAI SDKs may reject.
+    params = {
+        k: v
+        for k, v in extra.items()
+        if k
+        not in {
+            "caching",
+            "mock_response",
+            "api_base",
+            "custom_llm_provider",
+        }
+    }
+    return await client.chat.completions.create(
+        model=model_id,
+        messages=messages,
+        temperature=temperature,
+        **params,
+    )
+
+
+def _get_completion_fn() -> CompletionFn:
+    if _completion_fn is not None:
+        return _completion_fn
+    # Avoid importing litellm (adds ~200MB+ RSS and OOMs Render free 512MB).
+    return _openai_compatible_completion
 
 
 def _is_retryable(exc: BaseException) -> bool:
