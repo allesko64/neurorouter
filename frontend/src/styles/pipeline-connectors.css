@@ -1,0 +1,295 @@
+/* ------------------------------------------------------------------
+   Pipeline connectors — clean, thin lines with a soft moving light.
+   Import this after pipeline.css. The old .pipeline-level-* and
+   .pipeline-chevron* rules are no longer used and can be removed.
+------------------------------------------------------------------- */
+
+.pl-conn {
+  --pl-idle: rgba(100, 116, 139, 0.32);
+  --pl-on: rgba(56, 189, 248, 0.9);
+  --pl-glow: rgba(56, 189, 248, 0.65);
+  transition: opacity 0.4s ease;
+}
+
+/* ---------- Straight connectors (between nodes) ---------- */
+
+.pl-conn-h {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: none;
+  min-width: 2.5rem;
+  width: 2.75rem;
+  gap: 0.35rem;
+}
+
+.pl-conn-v {
+  display: flex;
+  justify-content: center;
+  padding: 0.125rem 0;
+}
+
+.pl-conn-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pl-conn-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 1.75rem;
+}
+
+.pl-conn-col.is-compact {
+  height: 1.25rem;
+}
+
+.pl-conn-label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(71, 85, 105);
+  transition: color 0.4s ease;
+}
+
+.pl-conn.is-on .pl-conn-label {
+  color: rgba(125, 211, 252, 0.9);
+}
+
+.pl-conn-line {
+  position: relative;
+  flex: 1;
+  background: var(--pl-idle);
+  border-radius: 999px;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pl-conn-row .pl-conn-line {
+  height: 1.5px;
+}
+
+.pl-conn-col .pl-conn-line {
+  width: 1.5px;
+}
+
+.pl-conn-row .pl-conn-line {
+  background: linear-gradient(90deg, var(--pl-idle), var(--pl-idle));
+}
+
+.pl-conn.is-on .pl-conn-row .pl-conn-line {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), var(--pl-on));
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+
+.pl-conn.is-on .pl-conn-col .pl-conn-line {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.15), var(--pl-on));
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+}
+
+.pl-conn-head {
+  flex: none;
+  display: block;
+  color: var(--pl-idle);
+  transition: color 0.4s ease, filter 0.4s ease;
+}
+
+.pl-conn.is-on .pl-conn-head {
+  color: var(--pl-on);
+  filter: drop-shadow(0 0 4px var(--pl-glow));
+}
+
+/* Moving light dot */
+.pl-conn-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  box-shadow: 0 0 8px 2px var(--pl-glow);
+  opacity: 0;
+}
+
+.pl-conn-row .pl-conn-dot {
+  top: 50%;
+  left: 0;
+  margin-top: -2.5px;
+}
+
+.pl-conn-col .pl-conn-dot {
+  left: 50%;
+  top: 0;
+  margin-left: -2.5px;
+}
+
+.pl-conn.is-on .pl-conn-row .pl-conn-dot {
+  animation: pl-travel-h 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.pl-conn.is-on .pl-conn-col .pl-conn-dot {
+  animation: pl-travel-v 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pl-travel-h {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 5px);
+    opacity: 0;
+  }
+}
+
+@keyframes pl-travel-v {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 5px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Curved fan (split / merge) ---------- */
+
+.pl-fan {
+  position: relative;
+  width: 100%;
+  height: 3.25rem;
+}
+
+.pl-fan svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pl-path {
+  fill: none;
+  stroke: rgba(100, 116, 139, 0.3);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.4s ease, filter 0.4s ease;
+}
+
+.pl-path.is-on {
+  stroke: rgba(56, 189, 248, 0.85);
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+}
+
+.pl-path.is-warn {
+  stroke: rgba(251, 191, 36, 0.9);
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.4));
+}
+
+/* Dashed light that slides along an active path */
+.pl-flow {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 15;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.pl-flow.is-on {
+  opacity: 0.9;
+  animation: pl-dash 1.1s linear infinite;
+}
+
+@keyframes pl-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+/* Small pill label + chevron under each fan path */
+.pl-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  transition: opacity 0.4s ease;
+}
+
+.pl-branch-label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(100, 116, 139, 0.25);
+  color: rgb(71, 85, 105);
+  background: rgba(13, 27, 49, 0.6);
+  transition: color 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+.pl-branch.is-on .pl-branch-label {
+  color: rgb(125, 211, 252);
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.pl-branch.is-warn .pl-branch-label {
+  color: rgb(252, 211, 77);
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.pl-branch-chevron {
+  color: rgba(100, 116, 139, 0.45);
+  transition: color 0.4s ease, filter 0.4s ease;
+}
+
+.pl-branch.is-on .pl-branch-chevron {
+  color: rgba(56, 189, 248, 0.95);
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.6));
+}
+
+.pl-branch.is-warn .pl-branch-chevron {
+  color: rgba(251, 191, 36, 0.95);
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.5));
+}
+
+/* ---------- Pause / reduced motion (set on .pipeline-flow) ---------- */
+
+.pipeline-flow.is-paused .pl-conn-dot,
+.pipeline-flow.is-paused .pl-flow {
+  animation-play-state: paused;
+}
+
+.pipeline-flow.is-reduced .pl-conn-dot,
+.pipeline-flow.is-reduced .pl-flow {
+  animation: none;
+}
+
+.pipeline-flow.is-reduced .pl-conn-dot {
+  display: none;
+}
+
+.pipeline-flow.is-reduced .pl-flow {
+  opacity: 0;
+}

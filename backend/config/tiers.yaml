@@ -1,0 +1,53 @@
+defaults:
+  timeout_s: 60
+  max_retries: 3
+  retry_base_delay_s: 1.0
+  cache_dir: .cache/model_calls
+
+tiers:
+  small:
+    model: groq/openai/gpt-oss-20b
+    backup: groq/allam-2-7b
+    price_per_1m_input: 0.075
+    price_per_1m_output: 0.30
+    params:
+      reasoning_effort: low
+      max_tokens: 256
+    rate_limit:
+      requests_per_second: 0.5
+      burst: 1
+
+  medium:
+    model: groq/openai/gpt-oss-120b
+    backup: groq/openai/gpt-oss-20b
+    price_per_1m_input: 0.15
+    price_per_1m_output: 0.60
+    params:
+      reasoning_effort: low
+      max_tokens: 384
+    rate_limit:
+      requests_per_second: 0.5
+      burst: 1
+
+  large:
+    model: openai/gpt-5.4-mini
+    backup: openai/gpt-6-luna
+    price_per_1m_input: 0.75
+    price_per_1m_output: 4.50
+    params:
+      reasoning_effort: none
+      max_tokens: 512
+    rate_limit:
+      requests_per_second: 5.0
+      burst: 5
+
+  verifier:
+    model: groq/qwen/qwen3.8-27b
+    backup: groq/openai/gpt-oss-20b
+    price_per_1m_input: 0.80
+    price_per_1m_output: 4.00
+    params:
+      max_tokens: 256
+    rate_limit:
+      requests_per_second: 0.5
+      burst: 1

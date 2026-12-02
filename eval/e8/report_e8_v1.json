@@ -1,0 +1,160 @@
+{
+  "version": "e8_v1",
+  "oracle_path": "C:\\study_material\\neurorouter\\eval\\e8\\oracle_train_e8_v1.jsonl",
+  "frozen_settings": "C:\\study_material\\neurorouter\\backend\\artifacts\\router_settings_e8_v1.json",
+  "policy_tune": {
+    "best": {
+      "medium": 0.15,
+      "hard": 0.55,
+      "uncertain_low": 0.35,
+      "uncertain_high": 0.55,
+      "large_needed_recall": 1.0,
+      "mean_route": 1.6419753086419753,
+      "score": 98.35802469135803
+    },
+    "grid_top": [
+      {
+        "medium": 0.15,
+        "hard": 0.55,
+        "uncertain_low": 0.35,
+        "uncertain_high": 0.55,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.55,
+        "uncertain_low": 0.4,
+        "uncertain_high": 0.6,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.55,
+        "uncertain_low": 0.45,
+        "uncertain_high": 0.65,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.55,
+        "uncertain_low": 0.3,
+        "uncertain_high": 0.5,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.6,
+        "uncertain_low": 0.35,
+        "uncertain_high": 0.55,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.6,
+        "uncertain_low": 0.4,
+        "uncertain_high": 0.6,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.6,
+        "uncertain_low": 0.45,
+        "uncertain_high": 0.65,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.6,
+        "uncertain_low": 0.3,
+        "uncertain_high": 0.5,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.65,
+        "uncertain_low": 0.35,
+        "uncertain_high": 0.55,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      },
+      {
+        "medium": 0.15,
+        "hard": 0.65,
+        "uncertain_low": 0.4,
+        "uncertain_high": 0.6,
+        "large_needed_recall": 1.0,
+        "mean_route": 1.6419753086419753,
+        "score": 98.35802469135803
+      }
+    ]
+  },
+  "confidence_tune": {
+    "best": {
+      "threshold": 0.35,
+      "accuracy": 0.7282608695652174,
+      "mean_cost": 0.0004393165760869565,
+      "score": 0.7106882065217391
+    },
+    "grid": [
+      {
+        "threshold": 0.35,
+        "accuracy": 0.7282608695652174,
+        "mean_cost": 0.0004393165760869565,
+        "score": 0.7106882065217391
+      },
+      {
+        "threshold": 0.45,
+        "accuracy": 0.7282608695652174,
+        "mean_cost": 0.0004393165760869565,
+        "score": 0.7106882065217391
+      },
+      {
+        "threshold": 0.55,
+        "accuracy": 0.7282608695652174,
+        "mean_cost": 0.0004393165760869565,
+        "score": 0.7106882065217391
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 0.7282608695652174,
+        "mean_cost": 0.0004393165760869565,
+        "score": 0.7106882065217391
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 0.717391304347826,
+        "mean_cost": 0.00050634375,
+        "score": 0.6971375543478261
+      }
+    ]
+  },
+  "large_needed_recall": {
+    "recall": 1.0,
+    "n_large_needed": 42,
+    "hits": 42
+  },
+  "classifier": {
+    "n": 162,
+    "n_hard": 52,
+    "holdout_acc": 0.8292682926829268,
+    "majority_acc": 0.6829268292682927,
+    "path": "C:\\study_material\\neurorouter\\backend\\artifacts\\difficulty_clf_e8_v1.joblib"
+  }
+}

@@ -1,0 +1,17 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.cache
+**/node_modules
+**/.next
+frontend
+eval
+*.md
+.env
+backend/.venv
+backend/.cache
+backend/bench/recorded/logs
+**/*.log
+**/*.bak

@@ -1,0 +1,6 @@
+threshold: 0.35
+agreement_weight: 0.5
+verifier_weight: 0.5
+similarity_threshold: 0.85
+max_escalations: 2
+verifier_retries: 2

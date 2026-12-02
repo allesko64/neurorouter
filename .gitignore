@@ -1,0 +1,26 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.cache/
+backend/bench/datasets/_gsm8k_raw.jsonl
+*.db
+node_modules/
+.next/
+dist/
+build/
+.DS_Store
+*.log
+*.bak
+*.pre_rerecord.bak
+backend/logs/
+Plan.md
+Plan.md
+
+# Cursor / local agent skills (not part of the product)
+.agents/
+skills-lock.json

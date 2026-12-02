@@ -1,0 +1,31 @@
+thresholds:
+  medium: 0.15
+  hard: 0.55
+  uncertain_low: 0.35
+  uncertain_high: 0.55
+  budget_scale: 0.5
+rules:
+- name: risk
+  priority: 100
+  match:
+    risk_eq: 1
+  route: 3
+- name: uncertain
+  priority: 90
+  match:
+    uncertain: true
+  route: up
+- name: hard
+  priority: 50
+  match:
+    difficulty_gte: hard
+  route: 3
+- name: medium
+  priority: 30
+  match:
+    difficulty_gte: medium
+  route: 2
+- name: default
+  priority: 1
+  match: {}
+  route: 1

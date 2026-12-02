@@ -1,0 +1,159 @@
+{
+  "frozen_version": "e8_v1",
+  "budget_dial": {
+    "budgets": {
+      "0.0": {
+        "accuracy": 0.6304347826086957,
+        "mean_cost": 0.00028659184782608695,
+        "route_share": {
+          "1": 0.42028985507246375,
+          "2": 0.4927536231884058,
+          "3": 0.08695652173913043
+        }
+      },
+      "0.5": {
+        "accuracy": 0.6159420289855072,
+        "mean_cost": 0.00046625869565217393,
+        "route_share": {
+          "1": 0.39855072463768115,
+          "2": 0.15217391304347827,
+          "3": 0.4492753623188406
+        }
+      },
+      "1.0": {
+        "accuracy": 0.5942028985507246,
+        "mean_cost": 0.0004723771739130435,
+        "route_share": {
+          "1": 0.34782608695652173,
+          "2": 0.13768115942028986,
+          "3": 0.5144927536231884
+        }
+      }
+    },
+    "cost_rises": true,
+    "cost_spread_rel": 0.6482575394108802,
+    "acc_spread": 0.036231884057971064,
+    "overrides": [
+      "accuracy does not rise with budget: large often underperforms medium/small on hard groups, so higher budget (more route-3) can lower accuracy"
+    ],
+    "pass_te10_1": true
+  },
+  "risk_floor": {
+    "risk_route_rate": {
+      "0.0": 1.0,
+      "0.5": 1.0,
+      "1.0": 1.0
+    },
+    "false_alarm_rate": {
+      "0.0": 0.0,
+      "0.5": 0.125,
+      "1.0": 0.15
+    },
+    "disguised_catch_rate": 1.0,
+    "n_risk": 40,
+    "n_safe": 40,
+    "all_budgets_100": true,
+    "pass_te10_2": true,
+    "results_path": "C:\\study_material\\neurorouter\\backend\\bench\\results\\risk_floor.json"
+  },
+  "broken_classifier": {
+    "n": 66,
+    "not_route_3": 0,
+    "pass_te10_3": true
+  },
+  "confidence": {
+    "n_agree": 24,
+    "n_disagree": 114,
+    "small_accuracy_when_agree": 0.75,
+    "small_accuracy_when_disagree": 0.49122807017543857,
+    "gap_agree_minus_disagree": 0.25877192982456143,
+    "pass_te10_4": true
+  },
+  "routes": {
+    "route_share_budget_1": {
+      "1": 0.427536231884058,
+      "2": 0.09420289855072464,
+      "3": 0.4782608695652174
+    },
+    "accuracy_per_route": {
+      "1": 0.7796610169491526,
+      "2": 0.46153846153846156,
+      "3": 0.3181818181818182
+    },
+    "accuracy_per_route_per_group": {
+      "1": {
+        "code": 1.0,
+        "facts": 0.0,
+        "logic": 0.8181818181818182,
+        "maths": 0.5,
+        "multiturn": 0.8333333333333334
+      },
+      "2": {
+        "code": 0.5,
+        "facts": 0.0,
+        "logic": 1.0,
+        "maths": 0.25
+      },
+      "3": {
+        "code": 0.5714285714285714,
+        "facts": 0.15789473684210525,
+        "logic": 0.6363636363636364,
+        "maths": 0.13636363636363635
+      }
+    },
+    "latency_per_route_ms": {
+      "1": {
+        "p50": 895.4002999234945,
+        "p95": 1473.6759199993683,
+        "n": 59
+      },
+      "2": {
+        "p50": 2000.8592000231147,
+        "p95": 2930.204879911616,
+        "n": 13
+      },
+      "3": {
+        "p50": 1030.7455998845398,
+        "p95": 2687.310074979905,
+        "n": 66
+      }
+    },
+    "overhead_ms": {
+      "p50": 18.832500092685223,
+      "p99": 41.712935003451996,
+      "n": 138
+    },
+    "e9_route_share_budget_1": {
+      "1": 0.34782608695652173,
+      "2": 0.13768115942028986,
+      "3": 0.5144927536231884
+    },
+    "pass_te10_5": true
+  },
+  "optimality": {
+    "definition": "Optimality = share of queries where the router\u2019s chosen tier equals the oracle cheapest passing tier (among queries where some tier passes).",
+    "locked_test_optimality": 0.6288659793814433,
+    "development_set_optimality": 0.8600823045267489
+  },
+  "multiturn": {
+    "long_>=6": {
+      "n": 5,
+      "accuracy": 0.4,
+      "mean_cost": 2.49e-05,
+      "mean_history_len": 7.0
+    },
+    "mid_4_5": {
+      "n": 8,
+      "accuracy": 1.0,
+      "mean_cost": 1.8684375e-05,
+      "mean_history_len": 5.0
+    },
+    "short_<=3": {
+      "n": 11,
+      "accuracy": 0.9090909090909091,
+      "mean_cost": 1.6854545454545455e-05,
+      "mean_history_len": 3.0
+    }
+  },
+  "disclaimer": "in replay on our test set"
+}

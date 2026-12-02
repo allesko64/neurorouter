@@ -1,0 +1,10 @@
+{"id": "eq1", "question": "Which planet is closest to the Sun?", "gold_passage_id": "astro-mercury", "gold_answer": "Mercury"}
+{"id": "eq2", "question": "What causes the phases of the Moon?", "gold_passage_id": "astro-moon-phases", "gold_answer": "relative positions"}
+{"id": "eq3", "question": "What does a light-year measure?", "gold_passage_id": "astro-lightyear", "gold_answer": "distance"}
+{"id": "eq4", "question": "What is the powerhouse of the cell?", "gold_passage_id": "bio-mito", "gold_answer": "mitochondrion"}
+{"id": "eq5", "question": "What does DNA stand for?", "gold_passage_id": "bio-dna", "gold_answer": "deoxyribonucleic acid"}
+{"id": "eq6", "question": "Where does photosynthesis primarily occur?", "gold_passage_id": "bio-photo", "gold_answer": "chloroplasts"}
+{"id": "eq7", "question": "What is the capital of France?", "gold_passage_id": "cap-france", "gold_answer": "Paris"}
+{"id": "eq8", "question": "What is the capital of Australia?", "gold_passage_id": "cap-australia", "gold_answer": "Canberra"}
+{"id": "eq9", "question": "What is the chemical symbol for gold?", "gold_passage_id": "fact-gold", "gold_answer": "Au"}
+{"id": "eq10", "question": "Which data structure is FIFO?", "gold_passage_id": "cs-queue", "gold_answer": "queue"}

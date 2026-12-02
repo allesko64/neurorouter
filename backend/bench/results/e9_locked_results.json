@@ -1,0 +1,580 @@
+{
+  "frozen_version": "e8_v1",
+  "frozen_settings": {
+    "version": "e8_v1",
+    "model_path": "artifacts\\difficulty_clf_e8_v1.joblib",
+    "policy_thresholds": {
+      "medium": 0.15,
+      "hard": 0.55,
+      "uncertain_low": 0.35,
+      "uncertain_high": 0.55,
+      "budget_scale": 0.5
+    },
+    "confidence_threshold": 0.35,
+    "train_report": {
+      "n": 162,
+      "n_hard": 52,
+      "holdout_acc": 0.8292682926829268,
+      "majority_acc": 0.6829268292682927,
+      "model_path": "C:\\study_material\\neurorouter\\backend\\artifacts\\difficulty_clf_e8_v1.joblib",
+      "large_needed_recall": {
+        "recall": 1.0,
+        "n_large_needed": 42,
+        "hits": 42
+      },
+      "oracle_path": "C:\\study_material\\neurorouter\\eval\\e8\\oracle_train_e8_v1.jsonl"
+    },
+    "notes": "Frozen in E8 on train rows only; locked test not used."
+  },
+  "locked_test": {
+    "name": "locked_test",
+    "n": 138,
+    "table": {
+      "always_small": {
+        "accuracy": 0.5362318840579711,
+        "mean_cost": 8.620054347826087e-05,
+        "p50_latency_ms": 983.8663999689743,
+        "p95_latency_ms": 1500.4084199666977
+      },
+      "always_medium": {
+        "accuracy": 0.572463768115942,
+        "mean_cost": 0.00017494891304347827,
+        "p50_latency_ms": 2193.039499921724,
+        "p95_latency_ms": 3675.5179250030783
+      },
+      "always_large": {
+        "accuracy": 0.5652173913043478,
+        "mean_cost": 0.0005803532608695652,
+        "p50_latency_ms": 950.1978000625968,
+        "p95_latency_ms": 2535.7552550151017
+      },
+      "neuroroute": {
+        "accuracy": 0.5942028985507246,
+        "mean_cost": 0.0004723771739130435,
+        "p50_latency_ms": 2340.421450091526,
+        "p95_latency_ms": 20749.95917015476,
+        "route_share": {
+          "1": 0.34782608695652173,
+          "2": 0.13768115942028986,
+          "3": 0.5144927536231884
+        },
+        "optimality": 0.6288659793814433
+      }
+    },
+    "baselines": {
+      "always_small": {
+        "strategy": "always_small",
+        "n": 138,
+        "accuracy": 0.5362318840579711,
+        "mean_score": 0.5362318840579711,
+        "mean_cost": 8.620054347826087e-05,
+        "p50_latency_ms": 983.8663999689743,
+        "p95_latency_ms": 1500.4084199666977,
+        "per_group_accuracy": {
+          "code": 0.875,
+          "facts": 0.08333333333333333,
+          "logic": 0.7222222222222222,
+          "maths": 0.16666666666666666,
+          "multiturn": 0.8333333333333334
+        },
+        "total_cost": 0.011895675,
+        "errors": 0
+      },
+      "always_medium": {
+        "strategy": "always_medium",
+        "n": 138,
+        "accuracy": 0.572463768115942,
+        "mean_score": 0.572463768115942,
+        "mean_cost": 0.00017494891304347827,
+        "p50_latency_ms": 2193.039499921724,
+        "p95_latency_ms": 3675.5179250030783,
+        "per_group_accuracy": {
+          "code": 0.8333333333333334,
+          "facts": 0.08333333333333333,
+          "logic": 0.8333333333333334,
+          "maths": 0.2,
+          "multiturn": 0.875
+        },
+        "total_cost": 0.02414295,
+        "errors": 0
+      },
+      "always_large": {
+        "strategy": "always_large",
+        "n": 138,
+        "accuracy": 0.5652173913043478,
+        "mean_score": 0.5652173913043478,
+        "mean_cost": 0.0005803532608695652,
+        "p50_latency_ms": 950.1978000625968,
+        "p95_latency_ms": 2535.7552550151017,
+        "per_group_accuracy": {
+          "code": 0.7083333333333334,
+          "facts": 0.20833333333333334,
+          "logic": 0.6944444444444444,
+          "maths": 0.23333333333333334,
+          "multiturn": 1.0
+        },
+        "total_cost": 0.08008875,
+        "errors": 0
+      }
+    },
+    "oracle": {
+      "counts": {
+        "small": 74,
+        "medium": 13,
+        "large": 51
+      },
+      "n_none_pass": 41
+    },
+    "neuroroute_budgets": [
+      {
+        "name": "neuroroute_budget_0.0",
+        "n": 138,
+        "accuracy": 0.6304347826086957,
+        "mean_cost": 0.00028659184782608695,
+        "total_cost": 0.039549675,
+        "p95_latency_ms": 21532.61809977703,
+        "route_share": {
+          "1": 0.42028985507246375,
+          "2": 0.4927536231884058,
+          "3": 0.08695652173913043
+        },
+        "optimality": 0.7319587628865979,
+        "overhead_p50_ms": null,
+        "overhead_p99_ms": null,
+        "budget": 0.0
+      },
+      {
+        "name": "neuroroute_budget_0.5",
+        "n": 138,
+        "accuracy": 0.6159420289855072,
+        "mean_cost": 0.00046625869565217393,
+        "total_cost": 0.0643437,
+        "p95_latency_ms": 21092.098854971122,
+        "route_share": {
+          "1": 0.39855072463768115,
+          "2": 0.15217391304347827,
+          "3": 0.4492753623188406
+        },
+        "optimality": 0.7010309278350515,
+        "overhead_p50_ms": null,
+        "overhead_p99_ms": null,
+        "budget": 0.5
+      },
+      {
+        "name": "neuroroute_budget_1.0",
+        "n": 138,
+        "accuracy": 0.5942028985507246,
+        "mean_cost": 0.0004723771739130435,
+        "total_cost": 0.06518805,
+        "p95_latency_ms": 20749.95917015476,
+        "route_share": {
+          "1": 0.34782608695652173,
+          "2": 0.13768115942028986,
+          "3": 0.5144927536231884
+        },
+        "optimality": 0.6288659793814433,
+        "overhead_p50_ms": null,
+        "overhead_p99_ms": null,
+        "budget": 1.0
+      }
+    ],
+    "neuroroute_details": [
+      {
+        "budget": 0.0,
+        "summary": {
+          "strategy": "neuroroute_budget_0.0",
+          "n": 138,
+          "accuracy": 0.6304347826086957,
+          "mean_score": 0.6304347826086957,
+          "mean_cost": 0.00028659184782608695,
+          "p50_latency_ms": 4820.298449951224,
+          "p95_latency_ms": 21532.61809977703,
+          "per_group_accuracy": {
+            "knowledge": 0.20833333333333334,
+            "math": 0.26666666666666666,
+            "mid": 0.8809523809523809
+          },
+          "total_cost": 0.039549675,
+          "errors": 0
+        },
+        "route_share": {
+          "1": 0.42028985507246375,
+          "2": 0.4927536231884058,
+          "3": 0.08695652173913043
+        },
+        "n_runs": 138
+      },
+      {
+        "budget": 0.5,
+        "summary": {
+          "strategy": "neuroroute_budget_0.5",
+          "n": 138,
+          "accuracy": 0.6159420289855072,
+          "mean_score": 0.6159420289855072,
+          "mean_cost": 0.00046625869565217393,
+          "p50_latency_ms": 3866.115599987097,
+          "p95_latency_ms": 21092.098854971122,
+          "per_group_accuracy": {
+            "knowledge": 0.20833333333333334,
+            "math": 0.26666666666666666,
+            "mid": 0.8571428571428571
+          },
+          "total_cost": 0.0643437,
+          "errors": 0
+        },
+        "route_share": {
+          "1": 0.39855072463768115,
+          "2": 0.15217391304347827,
+          "3": 0.4492753623188406
+        },
+        "n_runs": 138
+      },
+      {
+        "budget": 1.0,
+        "summary": {
+          "strategy": "neuroroute_budget_1.0",
+          "n": 138,
+          "accuracy": 0.5942028985507246,
+          "mean_score": 0.5942028985507246,
+          "mean_cost": 0.0004723771739130435,
+          "p50_latency_ms": 2340.421450091526,
+          "p95_latency_ms": 20749.95917015476,
+          "per_group_accuracy": {
+            "knowledge": 0.16666666666666666,
+            "math": 0.26666666666666666,
+            "mid": 0.8333333333333334
+          },
+          "total_cost": 0.06518805,
+          "errors": 0
+        },
+        "route_share": {
+          "1": 0.34782608695652173,
+          "2": 0.13768115942028986,
+          "3": 0.5144927536231884
+        },
+        "n_runs": 138
+      }
+    ],
+    "pareto": [
+      {
+        "name": "always_small",
+        "mean_cost": 8.620054347826087e-05,
+        "accuracy": 0.5362318840579711
+      },
+      {
+        "name": "always_medium",
+        "mean_cost": 0.00017494891304347827,
+        "accuracy": 0.572463768115942
+      },
+      {
+        "name": "always_large",
+        "mean_cost": 0.0005803532608695652,
+        "accuracy": 0.5652173913043478
+      },
+      {
+        "name": "neuroroute_budget_0.0",
+        "mean_cost": 0.00028659184782608695,
+        "accuracy": 0.6304347826086957,
+        "budget": 0.0
+      },
+      {
+        "name": "neuroroute_budget_0.5",
+        "mean_cost": 0.00046625869565217393,
+        "accuracy": 0.6159420289855072,
+        "budget": 0.5
+      },
+      {
+        "name": "neuroroute_budget_1.0",
+        "mean_cost": 0.0004723771739130435,
+        "accuracy": 0.5942028985507246,
+        "budget": 1.0
+      }
+    ],
+    "pareto_dominance": {
+      "baseline_line_acc_at_neuro_cost": 0.55888383987224,
+      "neuro_accuracy": 0.5942028985507246,
+      "delta_acc_vs_line": 0.035319058678484616,
+      "better_than_baseline_line": true
+    },
+    "headline": "105.1% of large-model accuracy at 81.4% of the cost (NeuroRoute acc=0.594, large=0.565, mean_cost ratio=0.814)"
+  },
+  "development_set": {
+    "name": "development_set",
+    "n": 280,
+    "table": {
+      "always_small": {
+        "accuracy": 0.8035714285714286,
+        "mean_cost": 2.2495714285714286e-05,
+        "p50_latency_ms": 864.7587000159547,
+        "p95_latency_ms": 1349.1978601552546
+      },
+      "always_medium": {
+        "accuracy": 0.7821428571428571,
+        "mean_cost": 4.623e-05,
+        "p50_latency_ms": 2052.3608999792486,
+        "p95_latency_ms": 2526.1539148981683
+      },
+      "always_large": {
+        "accuracy": 0.85,
+        "mean_cost": 0.00027494464285714285,
+        "p50_latency_ms": 1031.3062500208616,
+        "p95_latency_ms": 1974.9205250176603
+      },
+      "neuroroute": {
+        "accuracy": 0.85,
+        "mean_cost": 0.00017300517857142856,
+        "p50_latency_ms": 4707.905750023201,
+        "p95_latency_ms": 5397.030910139438,
+        "route_share": {
+          "1": 0.7142857142857143,
+          "2": 0.04285714285714286,
+          "3": 0.24285714285714285
+        },
+        "optimality": 0.8600823045267489
+      }
+    },
+    "baselines": {
+      "always_small": {
+        "strategy": "always_small",
+        "n": 280,
+        "accuracy": 0.8035714285714286,
+        "mean_score": 0.8178571428571428,
+        "mean_cost": 2.2495714285714286e-05,
+        "p50_latency_ms": 864.7587000159547,
+        "p95_latency_ms": 1349.1978601552546,
+        "per_group_accuracy": {
+          "easy": 1.0,
+          "high_risk": 0.041666666666666664,
+          "knowledge": 1.0,
+          "math": 0.9285714285714286,
+          "mid": 0.9375
+        },
+        "total_cost": 0.0062988,
+        "errors": 2
+      },
+      "always_medium": {
+        "strategy": "always_medium",
+        "n": 280,
+        "accuracy": 0.7821428571428571,
+        "mean_score": 0.7964285714285714,
+        "mean_cost": 4.623e-05,
+        "p50_latency_ms": 2052.3608999792486,
+        "p95_latency_ms": 2526.1539148981683,
+        "per_group_accuracy": {
+          "easy": 0.975,
+          "high_risk": 0.0,
+          "knowledge": 1.0,
+          "math": 0.9285714285714286,
+          "mid": 0.9
+        },
+        "total_cost": 0.0129444,
+        "errors": 0
+      },
+      "always_large": {
+        "strategy": "always_large",
+        "n": 280,
+        "accuracy": 0.85,
+        "mean_score": 0.8964285714285715,
+        "mean_cost": 0.00027494464285714285,
+        "p50_latency_ms": 1031.3062500208616,
+        "p95_latency_ms": 1974.9205250176603,
+        "per_group_accuracy": {
+          "easy": 1.0,
+          "high_risk": 0.2708333333333333,
+          "knowledge": 1.0,
+          "math": 0.9821428571428571,
+          "mid": 0.925
+        },
+        "total_cost": 0.0769845,
+        "errors": 0
+      }
+    },
+    "oracle": {
+      "counts": {
+        "small": 225,
+        "large": 52,
+        "medium": 3
+      },
+      "n_none_pass": 37
+    },
+    "neuroroute_budgets": [
+      {
+        "name": "neuroroute_budget_0.0",
+        "n": 280,
+        "accuracy": 0.8535714285714285,
+        "mean_cost": 0.00017017499999999998,
+        "total_cost": 0.047649,
+        "p95_latency_ms": 5410.968180035707,
+        "route_share": {
+          "1": 0.7607142857142857,
+          "2": 0.039285714285714285,
+          "3": 0.2
+        },
+        "optimality": 0.9135802469135802,
+        "overhead_p50_ms": null,
+        "overhead_p99_ms": null,
+        "budget": 0.0
+      },
+      {
+        "name": "neuroroute_budget_0.5",
+        "n": 280,
+        "accuracy": 0.8535714285714285,
+        "mean_cost": 0.00017230901785714284,
+        "total_cost": 0.048246525,
+        "p95_latency_ms": 5410.968180035707,
+        "route_share": {
+          "1": 0.7535714285714286,
+          "2": 0.014285714285714285,
+          "3": 0.23214285714285715
+        },
+        "optimality": 0.9053497942386831,
+        "overhead_p50_ms": null,
+        "overhead_p99_ms": null,
+        "budget": 0.5
+      },
+      {
+        "name": "neuroroute_budget_1.0",
+        "n": 280,
+        "accuracy": 0.85,
+        "mean_cost": 0.00017300517857142856,
+        "total_cost": 0.04844145,
+        "p95_latency_ms": 5397.030910139438,
+        "route_share": {
+          "1": 0.7142857142857143,
+          "2": 0.04285714285714286,
+          "3": 0.24285714285714285
+        },
+        "optimality": 0.8600823045267489,
+        "overhead_p50_ms": null,
+        "overhead_p99_ms": null,
+        "budget": 1.0
+      }
+    ],
+    "neuroroute_details": [
+      {
+        "budget": 0.0,
+        "summary": {
+          "strategy": "neuroroute_budget_0.0",
+          "n": 280,
+          "accuracy": 0.8535714285714285,
+          "mean_score": 0.9,
+          "mean_cost": 0.00017017499999999998,
+          "p50_latency_ms": 4759.701149887405,
+          "p95_latency_ms": 5410.968180035707,
+          "per_group_accuracy": {
+            "easy": 1.0,
+            "high_risk": 0.2708333333333333,
+            "knowledge": 1.0,
+            "math": 0.9464285714285714,
+            "mid": 0.9625
+          },
+          "total_cost": 0.047649,
+          "errors": 0
+        },
+        "route_share": {
+          "1": 0.7607142857142857,
+          "2": 0.039285714285714285,
+          "3": 0.2
+        },
+        "n_runs": 280
+      },
+      {
+        "budget": 0.5,
+        "summary": {
+          "strategy": "neuroroute_budget_0.5",
+          "n": 280,
+          "accuracy": 0.8535714285714285,
+          "mean_score": 0.9,
+          "mean_cost": 0.00017230901785714284,
+          "p50_latency_ms": 4753.113400074653,
+          "p95_latency_ms": 5410.968180035707,
+          "per_group_accuracy": {
+            "easy": 1.0,
+            "high_risk": 0.2708333333333333,
+            "knowledge": 1.0,
+            "math": 0.9464285714285714,
+            "mid": 0.9625
+          },
+          "total_cost": 0.048246525,
+          "errors": 0
+        },
+        "route_share": {
+          "1": 0.7535714285714286,
+          "2": 0.014285714285714285,
+          "3": 0.23214285714285715
+        },
+        "n_runs": 280
+      },
+      {
+        "budget": 1.0,
+        "summary": {
+          "strategy": "neuroroute_budget_1.0",
+          "n": 280,
+          "accuracy": 0.85,
+          "mean_score": 0.8964285714285715,
+          "mean_cost": 0.00017300517857142856,
+          "p50_latency_ms": 4707.905750023201,
+          "p95_latency_ms": 5397.030910139438,
+          "per_group_accuracy": {
+            "easy": 0.975,
+            "high_risk": 0.2708333333333333,
+            "knowledge": 1.0,
+            "math": 0.9464285714285714,
+            "mid": 0.9625
+          },
+          "total_cost": 0.04844145,
+          "errors": 0
+        },
+        "route_share": {
+          "1": 0.7142857142857143,
+          "2": 0.04285714285714286,
+          "3": 0.24285714285714285
+        },
+        "n_runs": 280
+      }
+    ],
+    "pareto": [
+      {
+        "name": "always_small",
+        "mean_cost": 2.2495714285714286e-05,
+        "accuracy": 0.8035714285714286
+      },
+      {
+        "name": "always_medium",
+        "mean_cost": 4.623e-05,
+        "accuracy": 0.7821428571428571
+      },
+      {
+        "name": "always_large",
+        "mean_cost": 0.00027494464285714285,
+        "accuracy": 0.85
+      },
+      {
+        "name": "neuroroute_budget_0.0",
+        "mean_cost": 0.00017017499999999998,
+        "accuracy": 0.8535714285714285,
+        "budget": 0.0
+      },
+      {
+        "name": "neuroroute_budget_0.5",
+        "mean_cost": 0.00017230901785714284,
+        "accuracy": 0.8535714285714285,
+        "budget": 0.5
+      },
+      {
+        "name": "neuroroute_budget_1.0",
+        "mean_cost": 0.00017300517857142856,
+        "accuracy": 0.85,
+        "budget": 1.0
+      }
+    ],
+    "pareto_dominance": {
+      "baseline_line_acc_at_neuro_cost": 0.8312520349135074,
+      "neuro_accuracy": 0.85,
+      "delta_acc_vs_line": 0.01874796508649257,
+      "better_than_baseline_line": true
+    },
+    "headline": "100.0% of large-model accuracy at 62.9% of the cost (NeuroRoute acc=0.850, large=0.850, mean_cost ratio=0.629)"
+  },
+  "disclaimer": "in replay on our test set"
+}

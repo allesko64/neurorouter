@@ -1,0 +1,26 @@
+{
+  "version": "e8_v1",
+  "model_path": "artifacts\\difficulty_clf_e8_v1.joblib",
+  "policy_thresholds": {
+    "medium": 0.15,
+    "hard": 0.55,
+    "uncertain_low": 0.35,
+    "uncertain_high": 0.55,
+    "budget_scale": 0.5
+  },
+  "confidence_threshold": 0.35,
+  "train_report": {
+    "n": 162,
+    "n_hard": 52,
+    "holdout_acc": 0.8292682926829268,
+    "majority_acc": 0.6829268292682927,
+    "model_path": "C:\\study_material\\neurorouter\\backend\\artifacts\\difficulty_clf_e8_v1.joblib",
+    "large_needed_recall": {
+      "recall": 1.0,
+      "n_large_needed": 42,
+      "hits": 42
+    },
+    "oracle_path": "C:\\study_material\\neurorouter\\eval\\e8\\oracle_train_e8_v1.jsonl"
+  },
+  "notes": "Frozen in E8 on train rows only; locked test not used."
+}

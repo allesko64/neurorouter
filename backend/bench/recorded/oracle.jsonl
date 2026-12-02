@@ -1,0 +1,3 @@
+{"query_id": "o1", "group": "easy", "oracle_tier": "small", "pass_mark": 1.0, "scores": {"small": 1.0, "medium": 1.0, "large": 1.0}, "any_pass": true}
+{"query_id": "o2", "group": "math", "oracle_tier": "medium", "pass_mark": 1.0, "scores": {"small": 0.0, "medium": 1.0, "large": 1.0}, "any_pass": true}
+{"query_id": "o3", "group": "math", "oracle_tier": "large", "pass_mark": 1.0, "scores": {"small": 0.0, "medium": 0.0, "large": 1.0}, "any_pass": true}

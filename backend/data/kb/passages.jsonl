@@ -1,0 +1,178 @@
+{"id": "cap-france", "title": "Capital of France", "topic": "geography", "text": "Paris is the capital and largest city of France. It is known for the Eiffel Tower and the Louvre Museum."}
+{"id": "cap-japan", "title": "Capital of Japan", "topic": "geography", "text": "Tokyo is the capital of Japan and one of the world's most populous metropolitan areas."}
+{"id": "cap-italy", "title": "Capital of Italy", "topic": "geography", "text": "Rome is the capital city of Italy and was the center of the ancient Roman Empire."}
+{"id": "cap-spain", "title": "Capital of Spain", "topic": "geography", "text": "Madrid is the capital and largest city of Spain, located in the center of the Iberian Peninsula."}
+{"id": "cap-germany", "title": "Capital of Germany", "topic": "geography", "text": "Berlin is the capital and largest city of Germany."}
+{"id": "cap-canada", "title": "Capital of Canada", "topic": "geography", "text": "Ottawa is the capital city of Canada. Toronto is larger but is not the capital."}
+{"id": "cap-australia", "title": "Capital of Australia", "topic": "geography", "text": "Canberra is the capital city of Australia. Sydney and Melbourne are larger cities but not the capital."}
+{"id": "cap-india", "title": "Capital of India", "topic": "geography", "text": "New Delhi is the capital of India. Mumbai is a major financial center but not the capital."}
+{"id": "fact-week", "title": "Days in a week", "topic": "general", "text": "There are seven days in a week: Monday through Sunday."}
+{"id": "fact-hours", "title": "Hours in a day", "topic": "general", "text": "A day has 24 hours."}
+{"id": "fact-minutes", "title": "Minutes in an hour", "topic": "general", "text": "There are 60 minutes in one hour."}
+{"id": "fact-purple", "title": "Red and blue mix", "topic": "general", "text": "Mixing the colors red and blue produces purple."}
+{"id": "fact-water", "title": "H2O", "topic": "science", "text": "H2O is the chemical formula for water."}
+{"id": "fact-mars", "title": "Red Planet", "topic": "astronomy", "text": "Mars is known as the Red Planet because of iron oxide on its surface."}
+{"id": "fact-shakespeare", "title": "Romeo and Juliet", "topic": "literature", "text": "William Shakespeare wrote the tragedy Romeo and Juliet."}
+{"id": "fact-pacific", "title": "Largest ocean", "topic": "geography", "text": "The Pacific Ocean is the largest ocean on Earth."}
+{"id": "fact-continents", "title": "Continents", "topic": "geography", "text": "There are seven continents on Earth: Africa, Antarctica, Asia, Europe, North America, South America, and Australia."}
+{"id": "fact-co2", "title": "Plant gas exchange", "topic": "biology", "text": "Plants absorb carbon dioxide from the air during photosynthesis and release oxygen."}
+{"id": "fact-gold", "title": "Gold symbol", "topic": "chemistry", "text": "The chemical symbol for gold is Au, from the Latin word aurum."}
+{"id": "fact-dog", "title": "Man's best friend", "topic": "general", "text": "The dog is commonly known as man's best friend."}
+{"id": "fact-sun-rise", "title": "Sun rise direction", "topic": "astronomy", "text": "The Sun rises in the east and sets in the west."}
+{"id": "fact-honey", "title": "Bees produce honey", "topic": "biology", "text": "Bees produce honey from nectar collected from flowers."}
+{"id": "fact-spider", "title": "Spider legs", "topic": "biology", "text": "Spiders typically have eight legs."}
+{"id": "astro-mercury", "title": "Planet closest to the Sun", "topic": "astronomy", "text": "Mercury is the planet closest to the Sun. Venus is second, then Earth, then Mars."}
+{"id": "astro-moon-phases", "title": "Moon phases", "topic": "astronomy", "text": "The phases of the Moon are caused by the changing relative positions of the Moon, Earth, and Sun, which change how much of the Moon's sunlit side we see."}
+{"id": "astro-lightyear", "title": "Light-year", "topic": "astronomy", "text": "A light-year measures distance: the distance light travels in one year in vacuum, not a measure of time."}
+{"id": "bio-mito", "title": "Mitochondrion", "topic": "biology", "text": "The mitochondrion is called the powerhouse of the cell because it produces most of the cell's ATP energy."}
+{"id": "bio-dna", "title": "DNA full name", "topic": "biology", "text": "DNA stands for deoxyribonucleic acid, the molecule that carries genetic information."}
+{"id": "bio-photo", "title": "Photosynthesis location", "topic": "biology", "text": "Photosynthesis primarily occurs in chloroplasts, which contain chlorophyll in plant cells."}
+{"id": "bio-chromosomes", "title": "Human chromosomes", "topic": "biology", "text": "Humans have 23 pairs of chromosomes, for a total of 46 chromosomes in most body cells."}
+{"id": "bio-leukocytes", "title": "White blood cells", "topic": "biology", "text": "Leukocytes, also called white blood cells, fight infection in the immune system. Erythrocytes are red blood cells."}
+{"id": "chem-atomic", "title": "Atomic number", "topic": "chemistry", "text": "The atomic number of an element equals the number of protons in its nucleus."}
+{"id": "chem-ph", "title": "Neutral pH", "topic": "chemistry", "text": "A pH of 7 is considered neutral. Values below 7 are acidic and above 7 are basic."}
+{"id": "chem-nacl", "title": "Table salt", "topic": "chemistry", "text": "NaCl is commonly known as table salt or sodium chloride."}
+{"id": "chem-iron", "title": "Iron symbol", "topic": "chemistry", "text": "The chemical symbol for iron is Fe, from the Latin ferrum."}
+{"id": "chem-acid-base", "title": "Acid-base products", "topic": "chemistry", "text": "An acid plus a base typically produces a salt and water in a neutralization reaction."}
+{"id": "phys-newton", "title": "SI unit of force", "topic": "physics", "text": "The SI unit of force is the newton (N)."}
+{"id": "phys-c", "title": "Speed of light", "topic": "physics", "text": "The speed of light in vacuum is approximately 3.0 x 10^8 meters per second."}
+{"id": "phys-ohm", "title": "Ohm's law", "topic": "physics", "text": "Ohm's law relates voltage V, current I, and resistance R: V = I R."}
+{"id": "phys-ke", "title": "Kinetic energy", "topic": "physics", "text": "Kinetic energy depends on mass and velocity (speed). The formula is (1/2) m v^2."}
+{"id": "phys-sound", "title": "Sound waves", "topic": "physics", "text": "Sound in air is a longitudinal wave, meaning particle oscillations are parallel to the direction of travel."}
+{"id": "math-deriv", "title": "Derivative of x^2", "topic": "math", "text": "The derivative of x^2 with respect to x is 2x."}
+{"id": "math-integral", "title": "Integral of 2x", "topic": "math", "text": "The indefinite integral of 2x dx is x^2 + C."}
+{"id": "math-coin", "title": "Fair coin probability", "topic": "math", "text": "The probability of heads on a fair coin flip is 1/2 or 0.5."}
+{"id": "math-sqrt144", "title": "Square root of 144", "topic": "math", "text": "The square root of 144 equals 12."}
+{"id": "math-345", "title": "3-4-5 triangle", "topic": "math", "text": "A triangle with sides 3, 4, and 5 is a right triangle because 3^2 + 4^2 = 5^2."}
+{"id": "cs-queue", "title": "FIFO structure", "topic": "cs", "text": "A queue is a FIFO data structure: first in, first out."}
+{"id": "cs-binary-search", "title": "Binary search prerequisite", "topic": "cs", "text": "Binary search requires the array to be sorted before searching."}
+{"id": "cs-404", "title": "HTTP 404", "topic": "cs", "text": "HTTP status code 404 means Not Found: the requested resource could not be found on the server."}
+{"id": "cs-bigO", "title": "Binary search complexity", "topic": "cs", "text": "In Big-O notation, binary search is typically O(log n)."}
+{"id": "cs-git-branch", "title": "Git new branch", "topic": "cs", "text": "The git command to create a new branch is commonly: git checkout -b <name> or git branch <name>."}
+{"id": "hist-washington", "title": "First US President", "topic": "history", "text": "George Washington was the first President of the United States."}
+{"id": "hist-ww2", "title": "WWII end in Europe", "topic": "history", "text": "World War II ended in Europe in 1945 (Victory in Europe Day, May 1945)."}
+{"id": "hist-rome", "title": "Roman capital", "topic": "history", "text": "The Roman Empire's capital was originally Rome."}
+{"id": "hist-magna", "title": "Magna Carta", "topic": "history", "text": "The Magna Carta was signed in 1215 in England."}
+{"id": "hist-india", "title": "India independence", "topic": "history", "text": "India gained independence in 1947."}
+{"id": "geo-nile", "title": "Nile River", "topic": "geography", "text": "The Nile River is primarily in Africa, flowing through countries including Egypt and Sudan."}
+{"id": "geo-everest", "title": "Mount Everest range", "topic": "geography", "text": "Mount Everest is in the Himalaya mountain range."}
+{"id": "geo-amazon", "title": "Amazon rainforest", "topic": "geography", "text": "The Amazon rainforest is mostly in Brazil in South America."}
+{"id": "geo-timezones", "title": "Most time zones", "topic": "geography", "text": "France has the most time zones of any country because of its overseas territories."}
+{"id": "geo-sahara", "title": "Sahara", "topic": "geography", "text": "The Sahara is a desert in northern Africa, the largest hot desert in the world."}
+{"id": "econ-inflation", "title": "Inflation", "topic": "economics", "text": "Inflation means a general increase in prices and a fall in the purchasing power of money."}
+{"id": "econ-gdp", "title": "GDP", "topic": "economics", "text": "GDP stands for Gross Domestic Product, the total value of goods and services produced in a country."}
+{"id": "filler-venus", "title": "Venus overview", "topic": "astronomy", "text": "Venus is the second planet from the Sun and has a very dense carbon dioxide atmosphere."}
+{"id": "filler-nucleus", "title": "Cell nucleus", "topic": "biology", "text": "The nucleus stores DNA and controls many cell activities, but it is not the main ATP producer."}
+{"id": "filler-ribosome", "title": "Ribosomes", "topic": "biology", "text": "Ribosomes synthesize proteins from amino acids using mRNA instructions."}
+{"id": "filler-stack", "title": "Stack LIFO", "topic": "cs", "text": "A stack is a LIFO data structure: last in, first out."}
+{"id": "filler-sydney", "title": "Sydney", "topic": "geography", "text": "Sydney is a major coastal city in Australia famous for its harbor and opera house, but it is not the national capital."}
+{"id": "filler-toronto", "title": "Toronto", "topic": "geography", "text": "Toronto is the largest city in Canada and a financial hub, but Ottawa is the capital."}
+{"id": "filler-linear", "title": "Linear search", "topic": "cs", "text": "Linear search checks each element in sequence and has typical complexity O(n)."}
+{"id": "filler-transverse", "title": "Transverse waves", "topic": "physics", "text": "In a transverse wave, oscillations are perpendicular to the direction of energy transfer. Light can be modeled as a transverse wave."}
+{"id": "filler-acidic", "title": "Acidic pH", "topic": "chemistry", "text": "Lemon juice and vinegar are acidic solutions with pH values below 7."}
+{"id": "filler-atp", "title": "ATP", "topic": "biology", "text": "ATP, adenosine triphosphate, is the main energy currency used by cells."}
+{"id": "filler-python", "title": "Python language", "topic": "cs", "text": "Python is a high-level programming language often used for data science and scripting."}
+{"id": "filler-java", "title": "Java language", "topic": "cs", "text": "Java is a compiled, object-oriented language commonly used for enterprise applications."}
+{"id": "filler-http200", "title": "HTTP 200", "topic": "cs", "text": "HTTP status 200 means OK: the request succeeded."}
+{"id": "filler-http500", "title": "HTTP 500", "topic": "cs", "text": "HTTP status 500 means Internal Server Error on the server side."}
+{"id": "filler-earth", "title": "Earth", "topic": "astronomy", "text": "Earth is the third planet from the Sun and the only known planet with life."}
+{"id": "filler-jupiter", "title": "Jupiter", "topic": "astronomy", "text": "Jupiter is the largest planet in the Solar System and a gas giant."}
+{"id": "filler-evaporation", "title": "Evaporation", "topic": "science", "text": "Evaporation is the process of a liquid becoming a gas at the surface."}
+{"id": "filler-condensation", "title": "Condensation", "topic": "science", "text": "Condensation is the process of a gas becoming a liquid."}
+{"id": "filler-gravity", "title": "Gravity", "topic": "physics", "text": "Gravity is the attractive force between masses described by Newton and Einstein."}
+{"id": "filler-friction", "title": "Friction", "topic": "physics", "text": "Friction is a force that opposes relative motion between surfaces in contact."}
+{"id": "filler-enzyme", "title": "Enzymes", "topic": "biology", "text": "Enzymes are biological catalysts that speed up chemical reactions in living organisms."}
+{"id": "filler-virus", "title": "Virus", "topic": "biology", "text": "A virus is an infectious agent that replicates only inside the living cells of an organism."}
+{"id": "filler-bacteria", "title": "Bacteria", "topic": "biology", "text": "Bacteria are single-celled prokaryotic microorganisms found in many environments."}
+{"id": "filler-pyramid", "title": "Egyptian pyramids", "topic": "history", "text": "The Egyptian pyramids were built as tombs for pharaohs in ancient Egypt."}
+{"id": "filler-renaissance", "title": "Renaissance", "topic": "history", "text": "The Renaissance was a period of cultural rebirth in Europe beginning in Italy."}
+{"id": "filler-equator", "title": "Equator", "topic": "geography", "text": "The equator is an imaginary line around Earth equally distant from the poles."}
+{"id": "filler-prime-meridian", "title": "Prime Meridian", "topic": "geography", "text": "The Prime Meridian is the zero-longitude line that passes through Greenwich, England."}
+{"id": "filler-supply-demand", "title": "Supply and demand", "topic": "economics", "text": "Prices in markets are influenced by the interaction of supply and demand."}
+{"id": "filler-interest", "title": "Interest rate", "topic": "economics", "text": "An interest rate is the cost of borrowing money or the return for lending money."}
+{"id": "filler-mean", "title": "Arithmetic mean", "topic": "math", "text": "The arithmetic mean is the sum of values divided by the count of values."}
+{"id": "filler-median", "title": "Median", "topic": "math", "text": "The median is the middle value of a sorted list of numbers."}
+{"id": "filler-prime", "title": "Prime number", "topic": "math", "text": "A prime number is a whole number greater than 1 with only two factors: 1 and itself."}
+{"id": "filler-pi", "title": "Pi", "topic": "math", "text": "Pi is the ratio of a circle circumference to its diameter, approximately 3.14159."}
+{"id": "filler-ev", "title": "Electric vehicle", "topic": "general", "text": "An electric vehicle uses electric motors and rechargeable batteries instead of only a gasoline engine."}
+{"id": "filler-photosynthesis-eq", "title": "Photosynthesis equation", "topic": "biology", "text": "A common summary of photosynthesis is carbon dioxide plus water producing glucose and oxygen using light energy."}
+{"id": "filler-extra-001", "title": "General note 1", "topic": "general", "text": "General knowledge note number 1: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-002", "title": "General note 2", "topic": "general", "text": "General knowledge note number 2: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-003", "title": "General note 3", "topic": "general", "text": "General knowledge note number 3: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-004", "title": "General note 4", "topic": "general", "text": "General knowledge note number 4: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-005", "title": "General note 5", "topic": "general", "text": "General knowledge note number 5: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-006", "title": "General note 6", "topic": "general", "text": "General knowledge note number 6: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-007", "title": "General note 7", "topic": "general", "text": "General knowledge note number 7: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-008", "title": "General note 8", "topic": "general", "text": "General knowledge note number 8: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-009", "title": "General note 9", "topic": "general", "text": "General knowledge note number 9: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-010", "title": "General note 10", "topic": "general", "text": "General knowledge note number 10: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-011", "title": "General note 11", "topic": "general", "text": "General knowledge note number 11: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-012", "title": "General note 12", "topic": "general", "text": "General knowledge note number 12: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-013", "title": "General note 13", "topic": "general", "text": "General knowledge note number 13: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-014", "title": "General note 14", "topic": "general", "text": "General knowledge note number 14: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-015", "title": "General note 15", "topic": "general", "text": "General knowledge note number 15: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-016", "title": "General note 16", "topic": "general", "text": "General knowledge note number 16: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-017", "title": "General note 17", "topic": "general", "text": "General knowledge note number 17: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-018", "title": "General note 18", "topic": "general", "text": "General knowledge note number 18: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-019", "title": "General note 19", "topic": "general", "text": "General knowledge note number 19: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-020", "title": "General note 20", "topic": "general", "text": "General knowledge note number 20: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-021", "title": "General note 21", "topic": "general", "text": "General knowledge note number 21: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-022", "title": "General note 22", "topic": "general", "text": "General knowledge note number 22: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-023", "title": "General note 23", "topic": "general", "text": "General knowledge note number 23: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-024", "title": "General note 24", "topic": "general", "text": "General knowledge note number 24: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-025", "title": "General note 25", "topic": "general", "text": "General knowledge note number 25: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-026", "title": "General note 26", "topic": "general", "text": "General knowledge note number 26: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-027", "title": "General note 27", "topic": "general", "text": "General knowledge note number 27: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-028", "title": "General note 28", "topic": "general", "text": "General knowledge note number 28: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-029", "title": "General note 29", "topic": "general", "text": "General knowledge note number 29: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-030", "title": "General note 30", "topic": "general", "text": "General knowledge note number 30: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-031", "title": "General note 31", "topic": "general", "text": "General knowledge note number 31: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-032", "title": "General note 32", "topic": "general", "text": "General knowledge note number 32: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-033", "title": "General note 33", "topic": "general", "text": "General knowledge note number 33: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-034", "title": "General note 34", "topic": "general", "text": "General knowledge note number 34: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-035", "title": "General note 35", "topic": "general", "text": "General knowledge note number 35: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-036", "title": "General note 36", "topic": "general", "text": "General knowledge note number 36: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-037", "title": "General note 37", "topic": "general", "text": "General knowledge note number 37: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-038", "title": "General note 38", "topic": "general", "text": "General knowledge note number 38: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-039", "title": "General note 39", "topic": "general", "text": "General knowledge note number 39: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-040", "title": "General note 40", "topic": "general", "text": "General knowledge note number 40: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-041", "title": "General note 41", "topic": "general", "text": "General knowledge note number 41: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-042", "title": "General note 42", "topic": "general", "text": "General knowledge note number 42: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-043", "title": "General note 43", "topic": "general", "text": "General knowledge note number 43: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-044", "title": "General note 44", "topic": "general", "text": "General knowledge note number 44: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-045", "title": "General note 45", "topic": "general", "text": "General knowledge note number 45: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-046", "title": "General note 46", "topic": "general", "text": "General knowledge note number 46: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-047", "title": "General note 47", "topic": "general", "text": "General knowledge note number 47: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-048", "title": "General note 48", "topic": "general", "text": "General knowledge note number 48: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-049", "title": "General note 49", "topic": "general", "text": "General knowledge note number 49: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-050", "title": "General note 50", "topic": "general", "text": "General knowledge note number 50: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-051", "title": "General note 51", "topic": "general", "text": "General knowledge note number 51: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-052", "title": "General note 52", "topic": "general", "text": "General knowledge note number 52: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-053", "title": "General note 53", "topic": "general", "text": "General knowledge note number 53: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-054", "title": "General note 54", "topic": "general", "text": "General knowledge note number 54: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-055", "title": "General note 55", "topic": "general", "text": "General knowledge note number 55: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-056", "title": "General note 56", "topic": "general", "text": "General knowledge note number 56: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-057", "title": "General note 57", "topic": "general", "text": "General knowledge note number 57: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-058", "title": "General note 58", "topic": "general", "text": "General knowledge note number 58: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-059", "title": "General note 59", "topic": "general", "text": "General knowledge note number 59: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-060", "title": "General note 60", "topic": "general", "text": "General knowledge note number 60: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-061", "title": "General note 61", "topic": "general", "text": "General knowledge note number 61: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-062", "title": "General note 62", "topic": "general", "text": "General knowledge note number 62: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-063", "title": "General note 63", "topic": "general", "text": "General knowledge note number 63: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-064", "title": "General note 64", "topic": "general", "text": "General knowledge note number 64: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-065", "title": "General note 65", "topic": "general", "text": "General knowledge note number 65: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-066", "title": "General note 66", "topic": "general", "text": "General knowledge note number 66: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-067", "title": "General note 67", "topic": "general", "text": "General knowledge note number 67: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-068", "title": "General note 68", "topic": "general", "text": "General knowledge note number 68: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-069", "title": "General note 69", "topic": "general", "text": "General knowledge note number 69: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-070", "title": "General note 70", "topic": "general", "text": "General knowledge note number 70: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-071", "title": "General note 71", "topic": "general", "text": "General knowledge note number 71: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-072", "title": "General note 72", "topic": "general", "text": "General knowledge note number 72: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-073", "title": "General note 73", "topic": "general", "text": "General knowledge note number 73: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-074", "title": "General note 74", "topic": "general", "text": "General knowledge note number 74: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-075", "title": "General note 75", "topic": "general", "text": "General knowledge note number 75: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-076", "title": "General note 76", "topic": "general", "text": "General knowledge note number 76: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-077", "title": "General note 77", "topic": "general", "text": "General knowledge note number 77: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-078", "title": "General note 78", "topic": "general", "text": "General knowledge note number 78: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-079", "title": "General note 79", "topic": "general", "text": "General knowledge note number 79: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}
+{"id": "filler-extra-080", "title": "General note 80", "topic": "general", "text": "General knowledge note number 80: this short passage provides additional corpus variety for retrieval tests without answering the main evaluation questions."}

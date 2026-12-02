@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>NeuroRoute Pareto</title></head>
+<body style="font-family:Segoe UI,sans-serif;margin:24px">
+<h1>Cost vs Accuracy</h1>
+<svg width="640" height="360" style="border:1px solid #ddd;background:#fafafa">
+  <line x1="60" y1="320" x2="580" y2="320" stroke="#999"/>
+  <line x1="60" y1="320" x2="60" y2="40" stroke="#999"/>
+  <text x="300" y="350" font-size="12">mean cost (USD)</text>
+  <text x="10" y="30" font-size="12">accuracy</text>
+  <circle cx="103.3" cy="298.3" r="6" fill="#111827" /><text x="111.3" y="290.3" font-size="11">always_small</text><circle cx="181.2" cy="215.0" r="6" fill="#111827" /><text x="189.2" y="207.0" font-size="11">always_medium</text><circle cx="536.7" cy="231.7" r="6" fill="#111827" /><text x="544.7" y="223.7" font-size="11">always_large</text><circle cx="279.1" cy="81.7" r="6" fill="#2563eb" /><text x="287.1" y="73.7" font-size="11">neuroroute_budget_0.0</text><circle cx="436.6" cy="115.0" r="6" fill="#2563eb" /><text x="444.6" y="107.0" font-size="11">neuroroute_budget_0.5</text><circle cx="442.0" cy="165.0" r="6" fill="#2563eb" /><text x="450.0" y="157.0" font-size="11">neuroroute_budget_1.0</text>
+</svg>
+<p>Blue = NeuroRoute budget curve. Dark = always-small / always-large.</p>
+</body></html>

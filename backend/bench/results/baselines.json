@@ -1,0 +1,68 @@
+{
+  "n": 350,
+  "recorded_path": "C:\\study_material\\neurorouter\\backend\\bench\\recorded\\tiers.jsonl",
+  "strategies": {
+    "always_small": {
+      "strategy": "always_small",
+      "n": 350,
+      "accuracy": 0.8114285714285714,
+      "mean_score": 0.8257142857142857,
+      "mean_cost": 2.2549285714285713e-05,
+      "p50_latency_ms": 867.3165499931201,
+      "p95_latency_ms": 1341.346890013665,
+      "per_group_accuracy": {
+        "easy": 1.0,
+        "high_risk": 0.05,
+        "knowledge": 1.0,
+        "math": 0.9428571428571428,
+        "mid": 0.95
+      },
+      "total_cost": 0.00789225,
+      "errors": 2
+    },
+    "always_medium": {
+      "strategy": "always_medium",
+      "n": 350,
+      "accuracy": 0.7885714285714286,
+      "mean_score": 0.8042857142857143,
+      "mean_cost": 4.576542857142857e-05,
+      "p50_latency_ms": 2051.9212499493733,
+      "p95_latency_ms": 2473.056294990238,
+      "per_group_accuracy": {
+        "easy": 0.98,
+        "high_risk": 0.0,
+        "knowledge": 1.0,
+        "math": 0.9428571428571428,
+        "mid": 0.91
+      },
+      "total_cost": 0.016017899999999998,
+      "errors": 0
+    },
+    "always_large": {
+      "strategy": "always_large",
+      "n": 350,
+      "accuracy": 0.8428571428571429,
+      "mean_score": 0.8914285714285715,
+      "mean_cost": 0.0002744742857142857,
+      "p50_latency_ms": 1033.5735499393195,
+      "p95_latency_ms": 1955.5128799402155,
+      "per_group_accuracy": {
+        "easy": 1.0,
+        "high_risk": 0.23333333333333334,
+        "knowledge": 1.0,
+        "math": 0.9857142857142858,
+        "mid": 0.92
+      },
+      "total_cost": 0.096066,
+      "errors": 0
+    }
+  },
+  "oracle": {
+    "counts": {
+      "small": 284,
+      "large": 63,
+      "medium": 3
+    },
+    "n_none_pass": 48
+  }
+}

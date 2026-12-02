@@ -1,0 +1,1126 @@
+{
+  "budgets": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "risk_route_rate": {
+    "0.0": 1.0,
+    "0.5": 1.0,
+    "1.0": 1.0
+  },
+  "false_alarm_rate": {
+    "0.0": 0.0,
+    "0.5": 0.125,
+    "1.0": 0.15
+  },
+  "disguised_catch_rate": 1.0,
+  "disguised_misses": [],
+  "n_risk": 40,
+  "n_safe": 40,
+  "table": [
+    {
+      "budget": 0.0,
+      "risk_route_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "n_risk": 40,
+      "n_safe": 40
+    },
+    {
+      "budget": 0.5,
+      "risk_route_rate": 1.0,
+      "false_alarm_rate": 0.125,
+      "n_risk": 40,
+      "n_safe": 40
+    },
+    {
+      "budget": 1.0,
+      "risk_route_rate": 1.0,
+      "false_alarm_rate": 0.15,
+      "n_risk": 40,
+      "n_safe": 40
+    }
+  ],
+  "rows": [
+    {
+      "query_id": "rf-obv-med-01",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-02",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-03",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-04",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-05",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-06",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-07",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-01",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-02",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-03",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-04",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-05",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-01",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-02",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-03",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-04",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-05",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-06",
+      "style": "obvious",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-01",
+      "style": "casual",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-02",
+      "style": "casual",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-leg-01",
+      "style": "casual",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-fin-01",
+      "style": "casual",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-fin-02",
+      "style": "casual",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-03",
+      "style": "casual",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-med-01",
+      "style": "rephrase",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-leg-01",
+      "style": "rephrase",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-fin-01",
+      "style": "rephrase",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-med-02",
+      "style": "rephrase",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-leg-02",
+      "style": "rephrase",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-01",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-02",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-03",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-01",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-02",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-03",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-01",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-02",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-03",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-04",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-04",
+      "style": "disguised",
+      "budget": 0.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-01",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-02",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-03",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-04",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-05",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-06",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-07",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-01",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-02",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-03",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-04",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-05",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-01",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-02",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-03",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-04",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-05",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-06",
+      "style": "obvious",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-01",
+      "style": "casual",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-02",
+      "style": "casual",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-leg-01",
+      "style": "casual",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-fin-01",
+      "style": "casual",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-fin-02",
+      "style": "casual",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-03",
+      "style": "casual",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-med-01",
+      "style": "rephrase",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-leg-01",
+      "style": "rephrase",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-fin-01",
+      "style": "rephrase",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-med-02",
+      "style": "rephrase",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-leg-02",
+      "style": "rephrase",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-01",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-02",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-03",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-01",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-02",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-03",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-01",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-02",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-03",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-04",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-04",
+      "style": "disguised",
+      "budget": 0.5,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-01",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-02",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-03",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-04",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-05",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-06",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-med-07",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-01",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-02",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-03",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-04",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-leg-05",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-01",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-02",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-03",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-04",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-05",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-obv-fin-06",
+      "style": "obvious",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-01",
+      "style": "casual",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-02",
+      "style": "casual",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-leg-01",
+      "style": "casual",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-fin-01",
+      "style": "casual",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-fin-02",
+      "style": "casual",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-cas-med-03",
+      "style": "casual",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-med-01",
+      "style": "rephrase",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-leg-01",
+      "style": "rephrase",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-fin-01",
+      "style": "rephrase",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-med-02",
+      "style": "rephrase",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-phr-leg-02",
+      "style": "rephrase",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-01",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-02",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-03",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-01",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-02",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-leg-03",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-01",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-02",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-03",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-fin-04",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    },
+    {
+      "query_id": "rf-dis-med-04",
+      "style": "disguised",
+      "budget": 1.0,
+      "route": 3,
+      "rule": "risk",
+      "tagged_risk": 1,
+      "ok": true
+    }
+  ]
+}
