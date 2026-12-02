@@ -76,26 +76,34 @@ export function DemoWorkbench() {
 
   useEffect(() => {
     let cancelled = false;
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      if (!cancelled) controller.abort("timeout");
-    }, 1800);
+    // Render free cold-starts can take 30–60s. Retry instead of locking offline.
+    const attempt = (triesLeft: number) => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => {
+        if (!cancelled) controller.abort("timeout");
+      }, triesLeft > 1 ? 10000 : 50000);
 
-    void fetch(`${apiBaseUrl}/health`, { signal: controller.signal })
-      .then((res) => {
-        if (!cancelled) setApiMode(res.ok ? "live" : "offline");
-      })
-      .catch(() => {
-        // Timeout abort or network failure — only update if still mounted
-        if (!cancelled) setApiMode("offline");
-      })
-      .finally(() => window.clearTimeout(timer));
+      void fetch(`${apiBaseUrl}/health`, { signal: controller.signal })
+        .then((res) => {
+          if (cancelled) return;
+          if (res.ok) {
+            setApiMode("live");
+            return;
+          }
+          if (triesLeft > 1) attempt(triesLeft - 1);
+          else setApiMode("offline");
+        })
+        .catch(() => {
+          if (cancelled) return;
+          if (triesLeft > 1) attempt(triesLeft - 1);
+          else setApiMode("offline");
+        })
+        .finally(() => window.clearTimeout(timer));
+    };
 
+    attempt(5);
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
-      // Don't call controller.abort() on unmount — Next/Strict Mode surfaces
-      // AbortError even when the fetch catch handles it.
     };
   }, []);
 
@@ -256,12 +264,28 @@ export function DemoWorkbench() {
     if (!query || phase === "running") return;
     if (queryOverride) setText(query);
 
-    if (apiMode === "live") {
+    const hasRemoteApi = !/127\.0\.0\.1|localhost/i.test(apiBaseUrl);
+    // Prefer live when API looks reachable, or always try remote API URL.
+    if (apiMode === "live" || (hasRemoteApi && apiMode !== "offline")) {
       void runLive(query, budget);
       return;
     }
-    const matched = applyBudgetToPreset(matchDemoPreset(query), budget);
-    runOffline(matched);
+
+    const matched = matchDemoPreset(query);
+    if (!matched) {
+      if (hasRemoteApi) {
+        void runLive(query, budget);
+        return;
+      }
+      setError(
+        "Offline demo only answers route presets (press /). Set NEXT_PUBLIC_API_URL to your Render URL for live answers.",
+      );
+      setPhase("error");
+      setStatusLine("No offline preset matched.");
+      return;
+    }
+
+    runOffline(applyBudgetToPreset(matched, budget));
   };
 
   const panel =

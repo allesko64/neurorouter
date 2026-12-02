@@ -45,7 +45,8 @@ export const demoAnswers: Record<
 
 export const demoPresets = routingPresets;
 
-export function matchDemoPreset(text: string): RoutingPreset {
+/** Match a canned preset only when the text clearly fits — no silent Paris default. */
+export function matchDemoPreset(text: string): RoutingPreset | null {
   const normalized = text.trim().toLowerCase();
   const exact = demoPresets.find(
     (p) => p.prompt.trim().toLowerCase() === normalized
@@ -59,8 +60,7 @@ export function matchDemoPreset(text: string): RoutingPreset {
   if (/liability|employment|contract|medical|dosage|legal/i.test(text))
     return demoPresets[4];
 
-  // Budget-sensitive default: low budget keeps simple; high allows medium.
-  return demoPresets[0];
+  return null;
 }
 
 export function applyBudgetToPreset(

@@ -17,6 +17,9 @@ RUN pip install --upgrade pip && pip install -r /app/requirements.txt
 
 COPY backend/ /app/
 
+# Warm the ONNX MiniLM so first /route on Render does not download under load.
+RUN python -c "from app.estimator.embeddings import embed_one; embed_one('warmup')"
+
 RUN mkdir -p /app/data /app/bench/results
 
 EXPOSE 8000
