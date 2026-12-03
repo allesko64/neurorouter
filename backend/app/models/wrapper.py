@@ -39,7 +39,23 @@ _PROVIDER_ENV = {
     "openai": "OPENAI_API_KEY",
 }
 
+# Optional per-provider env-var overrides from neuroroute.yaml (api_key_env).
+_PROVIDER_ENV_OVERRIDES: dict[str, str] = {}
+
 _clients: dict[str, Any] = {}
+
+
+def configure_provider_api_key_envs(mapping: dict[str, str]) -> None:
+    """Map provider name -> env var that holds the API key. Clears cached clients."""
+    _PROVIDER_ENV_OVERRIDES.clear()
+    _PROVIDER_ENV_OVERRIDES.update(
+        {
+            str(k).strip().lower(): str(v).strip()
+            for k, v in (mapping or {}).items()
+            if str(k).strip() and str(v).strip()
+        }
+    )
+    _clients.clear()
 
 
 def _provider_key(model: str) -> str:
@@ -56,6 +72,10 @@ def _split_model(model: str) -> tuple[str, str]:
     return provider, rest
 
 
+def _api_key_env_for(provider: str) -> str:
+    return _PROVIDER_ENV_OVERRIDES.get(provider) or _PROVIDER_ENV[provider]
+
+
 def _get_client(provider: str):
     import os
 
@@ -65,7 +85,7 @@ def _get_client(provider: str):
         return _clients[provider]
     if provider not in _PROVIDER_BASE_URLS:
         raise ValueError(f"Unsupported provider '{provider}'")
-    api_key = os.getenv(_PROVIDER_ENV[provider], "")
+    api_key = os.getenv(_api_key_env_for(provider), "")
     client = AsyncOpenAI(
         api_key=api_key or "missing-key",
         base_url=_PROVIDER_BASE_URLS[provider],

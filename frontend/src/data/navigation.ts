@@ -5,8 +5,8 @@ export type NavHref =
 
 /**
  * In-page destinations for the landing shell.
- * GitHub stays disabled until a real repository URL exists.
  * Hash hrefs are rooted at `/` so they work from `/demo` too.
+ * Social links (X / GitHub / LinkedIn) live in SocialPill.
  */
 export const primaryNav: NavHref[] = [
   { kind: "hash", href: "/#product", label: "Product", sectionId: "product" },
@@ -27,11 +27,6 @@ export const primaryNav: NavHref[] = [
     href: "/#capabilities",
     label: "Capabilities",
     sectionId: "capabilities",
-  },
-  {
-    kind: "disabled",
-    label: "GitHub",
-    reason: "Repository URL not configured yet",
   },
 ];
 

@@ -197,14 +197,18 @@ async def _call_tier(
 
 
 async def handle_small_model(ctx: ExecutionContext, node: NodeSpec) -> HandlerResult:
-    messages = [{"role": "user", "content": ctx.prompt}]
+    from app.safety.prompts import with_guardrails
+
+    messages = with_guardrails(ctx.prompt)
     return await _call_tier(ctx, tier=_TIER_FOR_TYPE["small_model"], messages=messages)
 
 
 async def handle_medium_model(ctx: ExecutionContext, node: NodeSpec) -> HandlerResult:
+    from app.safety.prompts import with_guardrails
+
     block = _passages_block(ctx)
     content = f"{block}\n\nQuestion: {ctx.prompt}".strip() if block else ctx.prompt
-    messages = [{"role": "user", "content": content}]
+    messages = with_guardrails(content)
     result = await _call_tier(ctx, tier=_TIER_FOR_TYPE["medium_model"], messages=messages)
     retrieve = ctx.upstream.get("retrieve")
     source_passages = []
@@ -226,7 +230,9 @@ async def handle_medium_model(ctx: ExecutionContext, node: NodeSpec) -> HandlerR
 
 
 async def handle_large_model(ctx: ExecutionContext, node: NodeSpec) -> HandlerResult:
-    messages = [{"role": "user", "content": ctx.prompt}]
+    from app.safety.prompts import with_guardrails
+
+    messages = with_guardrails(ctx.prompt)
     return await _call_tier(ctx, tier=_TIER_FOR_TYPE["large_model"], messages=messages)
 
 

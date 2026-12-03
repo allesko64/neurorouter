@@ -85,9 +85,11 @@ class LiveAnswerProvider:
                 content = prompt
         else:
             content = prompt
+        from app.safety.prompts import with_guardrails
+
         result = await self._fn()(
             tier,
-            [{"role": "user", "content": content}],
+            with_guardrails(content),
             temperature=0.0 if sample_index == 0 else 0.7,
             use_cache=sample_index == 0,
         )

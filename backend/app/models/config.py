@@ -28,6 +28,8 @@ class TierConfig:
     rate_limit: RateLimitConfig
 
     params: dict[str, Any]
+    # Name of the env var that holds this tier's API key (never the secret itself).
+    api_key_env: str | None = None
 
     def cost_usd(self, tokens_in: int, tokens_out: int) -> float:
         return (
@@ -58,6 +60,7 @@ class ModelConfig:
 
 def _parse_tier(name: str, raw: dict[str, Any]) -> TierConfig:
     rl = raw.get("rate_limit") or {}
+    key_env = raw.get("api_key_env") or raw.get("api_key_env_var")
     return TierConfig(
         name=name,
         model=raw["model"],
@@ -69,14 +72,11 @@ def _parse_tier(name: str, raw: dict[str, Any]) -> TierConfig:
             burst=int(rl.get("burst", 1)),
         ),
         params=dict(raw.get("params") or {}),
+        api_key_env=str(key_env) if key_env else None,
     )
 
 
-def load_config(path: str | Path | None = None) -> ModelConfig:
-    config_path = Path(path) if path else _DEFAULT_CONFIG_PATH
-    with config_path.open(encoding="utf-8") as f:
-        raw = yaml.safe_load(f)
-
+def load_config_from_mapping(raw: dict[str, Any]) -> ModelConfig:
     defaults_raw = raw.get("defaults") or {}
     defaults = DefaultsConfig(
         timeout_s=float(defaults_raw.get("timeout_s", 60)),
@@ -89,10 +89,24 @@ def load_config(path: str | Path | None = None) -> ModelConfig:
         name: _parse_tier(name, tier_raw)
         for name, tier_raw in (raw.get("tiers") or {}).items()
     }
+    if not tiers:
+        raise ValueError("config has no tiers")
     return ModelConfig(defaults=defaults, tiers=tiers)
 
 
+def load_config(path: str | Path | None = None) -> ModelConfig:
+    config_path = Path(path) if path else _DEFAULT_CONFIG_PATH
+    with config_path.open(encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or {}
+    return load_config_from_mapping(raw)
+
+
 _CONFIG: ModelConfig | None = None
+
+
+def set_config(config: ModelConfig) -> None:
+    global _CONFIG
+    _CONFIG = config
 
 
 def get_config(path: str | Path | None = None, *, reload: bool = False) -> ModelConfig:

@@ -16,6 +16,8 @@ from pydantic import ValidationError
 from app.api.deps import get_answer_provider, get_request_store, set_answer_provider
 from app.api.schemas import (
     BenchmarkRunRequest,
+    FeedbackRequest,
+    FeedbackResponse,
     HealthResponse,
     RouteRequest,
     RouteResponse,
@@ -100,6 +102,21 @@ def create_app(*, provider: Any | None = None) -> FastAPI:
             provider=provider,
         )
         return RouteResponse(**payload)
+
+    @app.post("/feedback", response_model=FeedbackResponse)
+    async def post_feedback(
+        body: FeedbackRequest,
+        store: RequestStore = Depends(get_request_store),
+    ) -> FeedbackResponse:
+        try:
+            fb = store.add_feedback(
+                body.request_id, body.rating, note=body.note
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return FeedbackResponse(feedback=fb.to_dict())
 
     @app.websocket("/route/stream")
     async def ws_route_stream(websocket: WebSocket) -> None:

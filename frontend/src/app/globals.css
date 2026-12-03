@@ -109,6 +109,7 @@
   --color-legend-muted: var(--legend-muted);
   --color-legend-foreground: var(--legend-foreground);
   --color-legend: var(--legend);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
 *,
@@ -370,6 +371,14 @@ select {
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
+  --syntax-comment: #64748b;
+  --syntax-keyword: #2563eb;
+  --syntax-string: #059669;
+  --syntax-function: #7c3aed;
+  --syntax-number: #ea580c;
+  --syntax-property: #0ea5e9;
+  --syntax-punctuation: #64748b;
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
@@ -440,6 +449,14 @@ select {
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --syntax-comment: #94a3b8;
+  --syntax-keyword: #93c5fd;
+  --syntax-string: #6ee7b7;
+  --syntax-function: #c4b5fd;
+  --syntax-number: #fdba74;
+  --syntax-property: #7dd3fc;
+  --syntax-punctuation: #94a3b8;
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
@@ -509,4 +526,33 @@ select {
   html {
     @apply font-sans;
   }
+}
+
+.metadata-label {
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.how-to-terminal {
+  --foreground: #e2e8f0;
+  --muted-foreground: #94a3b8;
+  --card: transparent;
+  --syntax-comment: #64748b;
+  --syntax-keyword: #93c5fd;
+  --syntax-string: #6ee7b7;
+  --syntax-function: #c4b5fd;
+  --syntax-number: #fdba74;
+  --syntax-property: #7dd3fc;
+  --syntax-punctuation: #94a3b8;
+}
+
+.how-to-terminal [data-slot="agent-code-block"] {
+  color: var(--muted-foreground);
+}
+
+.how-to-terminal .metadata-label {
+  border-bottom-color: rgba(148, 163, 184, 0.16);
 }

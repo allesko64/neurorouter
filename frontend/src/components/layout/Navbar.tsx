@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { NeuroMark } from "@/components/layout/NeuroMark";
+import { SocialPill } from "@/components/layout/SocialPill";
 import { primaryCta, primaryNav } from "@/data/navigation";
 
 const SECTION_WATCH = [
@@ -185,6 +186,10 @@ export function Navbar() {
         </nav>
 
         <div className="site-header-actions">
+          <SocialPill
+            className="hidden sm:inline-flex"
+            tone={tone === "hero" || tone === "demo" ? tone : "solid"}
+          />
           <Link href={primaryCta.href} className="nav-cta">
             {primaryCta.label}
             <span aria-hidden="true">→</span>
@@ -248,6 +253,12 @@ export function Navbar() {
                 </a>
               );
             })}
+
+            <div className="mt-3 flex justify-center sm:hidden">
+              <SocialPill
+                tone={tone === "hero" || tone === "demo" ? tone : "solid"}
+              />
+            </div>
 
             <Link
               href={primaryCta.href}

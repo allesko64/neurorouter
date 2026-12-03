@@ -10,6 +10,51 @@ SNH'26 · AI Track · Challenge AI-02 · Solo entry
 
 ---
 
+## Use as a Python package
+
+NeuroRoute is on **PyPI** as [`neuroroute`](https://pypi.org/project/neuroroute/) — install it, use **your** API keys (never ours), and route locally or via an OpenAI-compatible server.
+
+```bash
+pip install "neuroroute[server]"
+neuroroute init
+# edit neuroroute.yaml → set models / prices / api_key_env names
+# put secrets in env vars, e.g. GROQ_API_KEY, OPENAI_API_KEY
+neuroroute serve --config neuroroute.yaml --port 8080
+```
+
+```python
+from neuroroute import NeuroRoute
+
+router = NeuroRoute.from_config("neuroroute.yaml")
+result = router.run("What is the capital of France?", budget=0.5)
+print(result.answer, result.route, result.cost, result.reason)
+```
+
+Or point the official OpenAI SDK at the server (only change the base URL):
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="unused")
+client.chat.completions.create(
+    model="neuroroute-budget-0.3",
+    messages=[{"role": "user", "content": "Explain gravity simply."}],
+)
+```
+
+| CLI | What it does |
+|---|---|
+| `neuroroute init` | Starter `neuroroute.yaml` |
+| `neuroroute serve` | OpenAI-compatible `/v1/chat/completions` + `/feedback` |
+| `neuroroute bench data.csv` | Run your own test set |
+| `neuroroute train data.csv` | Retrain the difficulty classifier |
+
+**Embeddings:** the router uses a lightweight **fastembed** ONNX build of MiniLM (`all-MiniLM-L6-v2`), not full PyTorch `sentence-transformers`. Chat models (small / medium / large) are whatever you set in YAML.
+
+**PyPI:** https://pypi.org/project/neuroroute/ · Full docs: [`docs/package/QUICKSTART.md`](docs/package/QUICKSTART.md) · [config](docs/package/CONFIG.md) · [OpenAI SDK](docs/package/OPENAI_SDK.md) · [Docker](docs/package/DOCKER.md)
+
+---
+
 ## Numbers that matter
 
 Locked evaluation on public-benchmark samples (BBH · AIME · HumanEval · SimpleQA) plus local multi-turn. Same models for every strategy — NeuroRoute only chooses the route.
@@ -213,6 +258,7 @@ curl -s localhost:8000/benchmark/results | head
 |---|---|---|
 | `GET` | `/health` | Liveness |
 | `POST` | `/route` | Sync route + answer (`text`, `budget`) |
+| `POST` | `/feedback` | Rate a prior request (`request_id`, `good`/`bad`) |
 | `WS` / `POST` | `/route/stream` | Live node events for the DAG UI |
 | `GET` | `/metrics` | Aggregate cost / latency / route share |
 | `GET` | `/benchmark/results` | Frozen eval dashboard JSON |

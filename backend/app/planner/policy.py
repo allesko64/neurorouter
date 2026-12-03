@@ -60,17 +60,29 @@ def _parse_rule(raw: dict[str, Any]) -> Rule:
     )
 
 
+def load_policy_from_mapping(raw: dict[str, Any]) -> Policy:
+    rules = [_parse_rule(item) for item in (raw.get("rules") or [])]
+    if not rules:
+        raise ValueError("policy has no rules")
+    return Policy(thresholds=_parse_thresholds(raw.get("thresholds")), rules=rules)
+
+
 def load_policy(path: str | Path | None = None) -> Policy:
     policy_path = Path(path) if path else DEFAULT_POLICY_PATH
     with policy_path.open(encoding="utf-8") as f:
         raw = yaml.safe_load(f) or {}
-    rules = [_parse_rule(item) for item in (raw.get("rules") or [])]
-    if not rules:
-        raise ValueError(f"policy has no rules: {policy_path}")
-    return Policy(thresholds=_parse_thresholds(raw.get("thresholds")), rules=rules)
+    try:
+        return load_policy_from_mapping(raw)
+    except ValueError as exc:
+        raise ValueError(f"policy has no rules: {policy_path}") from exc
 
 
 _POLICY: Policy | None = None
+
+
+def set_policy(policy: Policy) -> None:
+    global _POLICY
+    _POLICY = policy
 
 
 def get_policy(path: str | Path | None = None, *, reload: bool = False) -> Policy:

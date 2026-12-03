@@ -18,6 +18,7 @@ import {
   type RoutingPreset,
 } from "@/data/routing-presets";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { validateQuery } from "@/lib/input-validation";
 
 type RunMode = "idle" | "running" | "done" | "error";
 type ApiMode = "checking" | "live" | "offline";
@@ -260,9 +261,17 @@ export function DemoWorkbench() {
   );
 
   const onSend = (queryOverride?: string) => {
-    const query = (queryOverride ?? text).trim();
-    if (!query || phase === "running") return;
+    if (phase === "running") return;
+    const checked = validateQuery(queryOverride ?? text);
+    if (!checked.ok) {
+      setError(checked.error);
+      setPhase("error");
+      setStatusLine("Fix the request, then try again.");
+      return;
+    }
+    const query = checked.value;
     if (queryOverride) setText(query);
+    setError(null);
 
     const hasRemoteApi = !/127\.0\.0\.1|localhost/i.test(apiBaseUrl);
     // Prefer live when API looks reachable, or always try remote API URL.

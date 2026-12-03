@@ -19,10 +19,32 @@ const inter = Inter({
   display: "swap",
 });
 
+function resolveSiteUrl(): URL {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return new URL(explicit);
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return new URL(`https://${vercel}`);
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
   title: "NEURO — Intelligent AI Model Router",
   description:
     "NEURO intelligently routes every AI request to the most suitable model, balancing answer quality, response speed and API cost.",
+  metadataBase: resolveSiteUrl(),
+  openGraph: {
+    title: "NEURO — Intelligent AI Model Router",
+    description:
+      "Route every AI request to the right model — balancing quality, speed, and cost.",
+    siteName: "NEURO",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NEURO — Intelligent AI Model Router",
+    description:
+      "Route every AI request to the right model — balancing quality, speed, and cost.",
+  },
 };
 
 export default function RootLayout({

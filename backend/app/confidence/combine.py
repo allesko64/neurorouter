@@ -33,23 +33,33 @@ class ConfidenceScore:
         return asdict(self)
 
 
+def load_confidence_config_from_mapping(raw: dict[str, Any] | None) -> ConfidenceConfig:
+    data = raw or {}
+    return ConfidenceConfig(
+        threshold=float(data.get("threshold", 0.55)),
+        agreement_weight=float(data.get("agreement_weight", 0.5)),
+        verifier_weight=float(data.get("verifier_weight", 0.5)),
+        similarity_threshold=float(data.get("similarity_threshold", 0.85)),
+        max_escalations=int(data.get("max_escalations", 2)),
+        verifier_retries=int(data.get("verifier_retries", 2)),
+    )
+
+
 def load_confidence_config(path: str | Path | None = None) -> ConfidenceConfig:
     cfg_path = Path(path) if path else DEFAULT_CONFIG_PATH
     raw: dict[str, Any] = {}
     if cfg_path.exists():
         with cfg_path.open(encoding="utf-8") as f:
             raw = yaml.safe_load(f) or {}
-    return ConfidenceConfig(
-        threshold=float(raw.get("threshold", 0.55)),
-        agreement_weight=float(raw.get("agreement_weight", 0.5)),
-        verifier_weight=float(raw.get("verifier_weight", 0.5)),
-        similarity_threshold=float(raw.get("similarity_threshold", 0.85)),
-        max_escalations=int(raw.get("max_escalations", 2)),
-        verifier_retries=int(raw.get("verifier_retries", 2)),
-    )
+    return load_confidence_config_from_mapping(raw)
 
 
 _CONFIG: ConfidenceConfig | None = None
+
+
+def set_confidence_config(config: ConfidenceConfig) -> None:
+    global _CONFIG
+    _CONFIG = config
 
 
 def get_confidence_config(

@@ -142,6 +142,18 @@ def test_t12_3_bad_input_gives_422(api_env):
     blank = client.post("/route", json={"text": "   ", "budget": 1.0})
     assert blank.status_code == 422
 
+    too_short = client.post("/route", json={"text": "a", "budget": 1.0})
+    assert too_short.status_code == 422
+
+    too_long = client.post("/route", json={"text": "x" * 4001, "budget": 1.0})
+    assert too_long.status_code == 422
+
+    control = client.post("/route", json={"text": "hello\x00world", "budget": 1.0})
+    assert control.status_code == 422
+
+    spam = client.post("/route", json={"text": "a" * 81, "budget": 1.0})
+    assert spam.status_code == 422
+
     bad_budget = client.post("/route", json={"text": "hi", "budget": 5})
     assert bad_budget.status_code == 422
 

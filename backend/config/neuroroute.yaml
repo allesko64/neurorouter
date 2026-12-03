@@ -1,0 +1,114 @@
+# NeuroRoute unified config (Phase 16.3)
+# Users edit this file — never put API key values here, only env var names.
+
+default_budget: 1.0
+log_path: data/requests.sqlite3
+
+defaults:
+  timeout_s: 60
+  max_retries: 3
+  retry_base_delay_s: 1.0
+  cache_dir: .cache/model_calls
+
+tiers:
+  small:
+    model: groq/openai/gpt-oss-20b
+    backup: groq/allam-2-7b
+    api_key_env: GROQ_API_KEY
+    price_per_1m_input: 0.075
+    price_per_1m_output: 0.30
+    params:
+      reasoning_effort: low
+      max_tokens: 256
+    rate_limit:
+      requests_per_second: 0.5
+      burst: 1
+
+  medium:
+    model: groq/openai/gpt-oss-120b
+    backup: groq/openai/gpt-oss-20b
+    api_key_env: GROQ_API_KEY
+    price_per_1m_input: 0.15
+    price_per_1m_output: 0.60
+    params:
+      reasoning_effort: low
+      max_tokens: 384
+    rate_limit:
+      requests_per_second: 0.5
+      burst: 1
+
+  large:
+    model: openai/gpt-5.4-mini
+    backup: openai/gpt-6-luna
+    api_key_env: OPENAI_API_KEY
+    price_per_1m_input: 0.75
+    price_per_1m_output: 4.50
+    params:
+      reasoning_effort: none
+      max_tokens: 512
+    rate_limit:
+      requests_per_second: 5.0
+      burst: 5
+
+  verifier:
+    model: groq/qwen/qwen3.8-27b
+    backup: groq/openai/gpt-oss-20b
+    api_key_env: GROQ_API_KEY
+    price_per_1m_input: 0.80
+    price_per_1m_output: 4.00
+    params:
+      max_tokens: 256
+    rate_limit:
+      requests_per_second: 0.5
+      burst: 1
+
+# Route planner thresholds (difficulty bands)
+thresholds:
+  medium: 0.15
+  hard: 0.55
+  uncertain_low: 0.35
+  uncertain_high: 0.55
+  budget_scale: 0.5
+
+rules:
+  - name: risk
+    priority: 100
+    match:
+      risk_eq: 1
+    route: 3
+  - name: uncertain
+    priority: 90
+    match:
+      uncertain: true
+    route: up
+  - name: hard
+    priority: 50
+    match:
+      difficulty_gte: hard
+    route: 3
+  - name: medium
+    priority: 30
+    match:
+      difficulty_gte: medium
+    route: 2
+  - name: default
+    priority: 1
+    match: {}
+    route: 1
+
+# Confidence / escalation
+confidence:
+  threshold: 0.35
+  agreement_weight: 0.5
+  verifier_weight: 0.5
+  similarity_threshold: 0.85
+  max_escalations: 2
+  verifier_retries: 2
+
+# Extra risk keywords (merged with built-in medical/legal/finance patterns)
+# Set risk_keywords_replace: true to use ONLY this list.
+risk_keywords_replace: false
+risk_keywords:
+  - liability
+  - overdose
+  - insider trading

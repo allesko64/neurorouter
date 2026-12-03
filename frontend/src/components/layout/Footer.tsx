@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NeuroMark } from "@/components/layout/NeuroMark";
+import { SocialPill } from "@/components/layout/SocialPill";
 import { primaryCta, primaryNav } from "@/data/navigation";
 
 export function Footer() {
@@ -121,7 +122,7 @@ export function Footer() {
 
         <div
           className={[
-            "mt-10 border-t pt-6 text-xs",
+            "mt-10 flex flex-col gap-4 border-t pt-6 text-xs sm:flex-row sm:items-center sm:justify-between",
             dark
               ? "border-white/15 text-white/55"
               : "border-border text-text-muted",
@@ -129,6 +130,7 @@ export function Footer() {
           style={dark ? { color: "rgba(255,255,255,0.55)" } : undefined}
         >
           <p>© 2026 NeuroRoute · NEURO</p>
+          <SocialPill tone={dark ? "demo" : "solid"} />
         </div>
       </div>
     </footer>

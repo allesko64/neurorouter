@@ -13,6 +13,10 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 import {
+  MAX_QUERY_LENGTH,
+  validateQuery,
+} from "@/lib/input-validation";
+import {
   ArrowUpRight,
   CircleDollarSign,
   ShieldAlert,
@@ -211,6 +215,7 @@ export function AnimatedAIChat({
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [validationError, setValidationError] = useState<string | null>(null);
   const { textareaRef, adjustHeight } = useAutoResizeTextarea({
     minHeight: 60,
     maxHeight: 200,
@@ -218,6 +223,7 @@ export function AnimatedAIChat({
   const [inputFocused, setInputFocused] = useState(false);
   const commandPaletteRef = useRef<HTMLDivElement>(null);
   const typing = isSending;
+  const nearLimit = value.length >= MAX_QUERY_LENGTH * 0.9;
 
   useEffect(() => {
     if (value.startsWith("/") && !value.includes(" ")) {
@@ -263,15 +269,21 @@ export function AnimatedAIChat({
     if (!selected) return;
     const next = selected.prompt ?? `${selected.prefix} `;
     setValue(next);
+    setValidationError(null);
     setShowCommandPalette(false);
     adjustHeight();
   };
 
   const handleSendMessage = () => {
-    const trimmed = value.trim();
-    if (!trimmed || typing || disabled) return;
+    if (typing || disabled) return;
+    const checked = validateQuery(value);
+    if (!checked.ok) {
+      setValidationError(checked.error);
+      return;
+    }
+    setValidationError(null);
     startTransition(() => {
-      onSend?.(trimmed);
+      onSend?.(checked.value);
       if (!onSend) {
         setValue("");
         adjustHeight(true);
@@ -303,7 +315,7 @@ export function AnimatedAIChat({
 
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      if (value.trim()) handleSendMessage();
+      handleSendMessage();
     }
   };
 
@@ -382,8 +394,18 @@ export function AnimatedAIChat({
             ref={textareaRef}
             value={value}
             disabled={disabled || typing}
+            maxLength={MAX_QUERY_LENGTH}
+            aria-invalid={validationError ? true : undefined}
+            aria-describedby={
+              validationError ? "neuro-query-validation" : undefined
+            }
             onChange={(e) => {
-              setValue(e.target.value);
+              const next = e.target.value.slice(0, MAX_QUERY_LENGTH);
+              setValue(next);
+              if (validationError) {
+                const checked = validateQuery(next);
+                setValidationError(checked.ok ? null : checked.error);
+              }
               adjustHeight();
             }}
             onKeyDown={handleKeyDown}
@@ -400,6 +422,15 @@ export function AnimatedAIChat({
             style={{ overflow: "hidden" }}
             showRing={false}
           />
+          {validationError ? (
+            <p
+              id="neuro-query-validation"
+              className="mt-2 px-4 text-xs text-rose-300"
+              role="alert"
+            >
+              {validationError}
+            </p>
+          ) : null}
         </div>
 
         <AnimatePresence>
@@ -467,6 +498,16 @@ export function AnimatedAIChat({
               <Route className="h-3.5 w-3.5" />
               / for presets
             </span>
+            <span
+              className={cn(
+                "text-xs tabular-nums",
+                nearLimit ? "text-amber-300/90" : "text-white/30",
+              )}
+              aria-live="polite"
+            >
+              {value.length.toLocaleString()}/
+              {MAX_QUERY_LENGTH.toLocaleString()}
+            </span>
           </div>
 
           <motion.button
@@ -474,10 +515,10 @@ export function AnimatedAIChat({
             onClick={handleSendMessage}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
-            disabled={typing || disabled || !value.trim()}
+            disabled={typing || disabled || !value.trim() || !!validationError}
             className={cn(
               "flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all",
-              value.trim()
+              value.trim() && !validationError
                 ? "bg-white text-[#020617] shadow-lg shadow-sky-400/15"
                 : "bg-white/[0.05] text-white/40",
             )}

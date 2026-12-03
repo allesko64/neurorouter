@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY backend/ /app/backend/
+RUN pip install --upgrade pip && pip install -e "/app/backend[server]"
+# Expect neuroroute.yaml beside the build context or mount at runtime.
+EXPOSE 8080
+CMD ["neuroroute", "serve", "--config", "/app/neuroroute.yaml", "--host", "0.0.0.0", "--port", "8080"]

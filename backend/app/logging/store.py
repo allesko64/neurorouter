@@ -86,7 +86,34 @@ def init_db(conn: sqlite3.Connection) -> None:
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_requests_created_at ON requests(created_at)"
     )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS feedback (
+            id TEXT PRIMARY KEY,
+            created_at TEXT NOT NULL,
+            request_id TEXT NOT NULL,
+            rating TEXT NOT NULL,
+            note TEXT,
+            FOREIGN KEY(request_id) REFERENCES requests(id)
+        )
+        """
+    )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_feedback_request_id ON feedback(request_id)"
+    )
     conn.commit()
+
+
+@dataclass
+class FeedbackRecord:
+    id: str
+    created_at: str
+    request_id: str
+    rating: str
+    note: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
 
 
 class RequestStore:
@@ -161,10 +188,72 @@ class RequestStore:
             return [self._from_row(r) for r in rows]
 
     def get(self, request_id: str) -> RequestRecord | None:
-        row = self._conn.execute(
-            "SELECT * FROM requests WHERE id = ?", (request_id,)
-        ).fetchone()
-        return self._from_row(row) if row else None
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM requests WHERE id = ?", (request_id,)
+            ).fetchone()
+            return self._from_row(row) if row else None
+
+    def add_feedback(
+        self,
+        request_id: str,
+        rating: str,
+        *,
+        note: str | None = None,
+    ) -> FeedbackRecord:
+        cleaned = (rating or "").strip().lower()
+        if cleaned not in {"good", "bad"}:
+            raise ValueError("rating must be 'good' or 'bad'")
+        record = FeedbackRecord(
+            id=new_request_id(),
+            created_at=_utc_now(),
+            request_id=request_id,
+            rating=cleaned,
+            note=(note or None),
+        )
+        with self._lock:
+            exists = self._conn.execute(
+                "SELECT 1 FROM requests WHERE id = ?", (request_id,)
+            ).fetchone()
+            if not exists:
+                raise KeyError(f"unknown request_id: {request_id}")
+            self._conn.execute(
+                """
+                INSERT INTO feedback (id, created_at, request_id, rating, note)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    record.id,
+                    record.created_at,
+                    record.request_id,
+                    record.rating,
+                    record.note,
+                ),
+            )
+            self._conn.commit()
+        return record
+
+    def list_feedback(self, request_id: str | None = None) -> list[FeedbackRecord]:
+        with self._lock:
+            if request_id:
+                rows = self._conn.execute(
+                    "SELECT * FROM feedback WHERE request_id = ? ORDER BY created_at ASC",
+                    (request_id,),
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT * FROM feedback ORDER BY created_at ASC"
+                ).fetchall()
+            return [
+                FeedbackRecord(
+                    id=r["id"],
+                    created_at=r["created_at"],
+                    request_id=r["request_id"],
+                    rating=r["rating"],
+                    note=r["note"],
+                )
+                for r in rows
+            ]
 
     def latencies(self) -> list[float]:
         rows = self._conn.execute("SELECT latency_ms FROM requests").fetchall()

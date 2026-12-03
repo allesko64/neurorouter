@@ -4,9 +4,16 @@ from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.safety.validation import MAX_QUERY_LENGTH, validate_query_text
+
 
 class RouteRequest(BaseModel):
-    text: str = Field(..., min_length=1, description="User query text")
+    text: str = Field(
+        ...,
+        min_length=1,
+        max_length=MAX_QUERY_LENGTH,
+        description="User query text",
+    )
     budget: float = Field(
         1.0,
         ge=0.0,
@@ -17,10 +24,7 @@ class RouteRequest(BaseModel):
     @field_validator("text")
     @classmethod
     def text_not_blank(cls, value: str) -> str:
-        cleaned = value.strip()
-        if not cleaned:
-            raise ValueError("text must be non-empty")
-        return cleaned
+        return validate_query_text(value)
 
 
 class RouteResponse(BaseModel):
@@ -48,3 +52,22 @@ class BenchmarkRunRequest(BaseModel):
 class HealthResponse(BaseModel):
     status: str = "ok"
     service: str = "neuroroute"
+
+
+class FeedbackRequest(BaseModel):
+    request_id: str = Field(..., min_length=1)
+    rating: str = Field(..., description="good or bad")
+    note: str | None = None
+
+    @field_validator("rating")
+    @classmethod
+    def rating_ok(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if cleaned not in {"good", "bad"}:
+            raise ValueError("rating must be 'good' or 'bad'")
+        return cleaned
+
+
+class FeedbackResponse(BaseModel):
+    ok: bool = True
+    feedback: dict[str, Any]

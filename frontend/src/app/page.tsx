@@ -2,6 +2,7 @@ import { CapabilitiesSection } from "@/components/capabilities/CapabilitiesSecti
 import { EvaluationsSection } from "@/components/evaluations/EvaluationsSection";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { HowItWorksSection } from "@/components/how-it-works/HowItWorksSection";
+import { HowToUseSection } from "@/components/how-to-use/HowToUseSection";
 import { PageShell } from "@/components/layout/PageShell";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { primaryCta } from "@/data/navigation";
@@ -12,6 +13,8 @@ export default function Home() {
     <PageShell>
       <main>
         <HeroSection />
+
+        <HowToUseSection />
 
         <EvaluationsSection />
 
