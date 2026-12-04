@@ -40,14 +40,3 @@ export const primaryCta = {
   href: "/demo",
   label: "Explore Neuro",
 } as const;
-
-export const sectionIds = [
-  "product",
-  "how-to-use",
-  "evaluations",
-  "how-it-works",
-  "capabilities",
-  "cta",
-] as const;
-
-export type SectionId = (typeof sectionIds)[number];

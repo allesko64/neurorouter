@@ -115,6 +115,9 @@ async def _openai_compatible_completion(
             "custom_llm_provider",
         }
     }
+    # Newer OpenAI chat models reject `max_tokens`; prefer `max_completion_tokens`.
+    if provider == "openai" and "max_tokens" in params and "max_completion_tokens" not in params:
+        params["max_completion_tokens"] = params.pop("max_tokens")
     return await client.chat.completions.create(
         model=model_id,
         messages=messages,

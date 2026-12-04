@@ -69,6 +69,16 @@ def _reset_wrapper_hooks():
     limiter_registry.reset()
 
 
+@pytest.fixture(autouse=True)
+def _reset_bandit_between_tests():
+    """API lifespan can enable bandit from YAML; keep planner unit tests isolated."""
+    from app.planner.bandit import BanditConfig, set_bandit_config
+
+    set_bandit_config(BanditConfig(enabled=False))
+    yield
+    set_bandit_config(BanditConfig(enabled=False))
+
+
 class FakeResponse:
     def __init__(self, text: str, tokens_in: int = 10, tokens_out: int = 5):
         self.choices = [type("C", (), {"message": type("M", (), {"content": text})()})()]

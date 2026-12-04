@@ -205,15 +205,33 @@ export function AnimatedAIChat({
 }: AnimatedAIChatProps) {
   const [internalValue, setInternalValue] = useState("");
   const value = controlledValue ?? internalValue;
+  const commandMode = value.startsWith("/") && !value.includes(" ");
+  const [paletteDismissed, setPaletteDismissed] = useState(false);
+  const [paletteForced, setPaletteForced] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const showCommandPalette =
+    paletteForced || (commandMode && !paletteDismissed);
+
   const setValue = (next: string) => {
     onChange?.(next);
     if (controlledValue === undefined) setInternalValue(next);
+    const nextCommandMode = next.startsWith("/") && !next.includes(" ");
+    if (!nextCommandMode) {
+      setPaletteDismissed(false);
+      setPaletteForced(false);
+    } else {
+      setPaletteDismissed(false);
+      const matchingSuggestionIndex = commands.findIndex((cmd) =>
+        cmd.prefix.startsWith(next),
+      );
+      setActiveSuggestion(
+        matchingSuggestionIndex >= 0 ? matchingSuggestionIndex : -1,
+      );
+    }
   };
 
   const [attachments, setAttachments] = useState<string[]>([]);
   const [, startTransition] = useTransition();
-  const [activeSuggestion, setActiveSuggestion] = useState(-1);
-  const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [validationError, setValidationError] = useState<string | null>(null);
   const { textareaRef, adjustHeight } = useAutoResizeTextarea({
@@ -224,21 +242,6 @@ export function AnimatedAIChat({
   const commandPaletteRef = useRef<HTMLDivElement>(null);
   const typing = isSending;
   const nearLimit = value.length >= MAX_QUERY_LENGTH * 0.9;
-
-  useEffect(() => {
-    if (value.startsWith("/") && !value.includes(" ")) {
-      setShowCommandPalette(true);
-      const matchingSuggestionIndex = commands.findIndex((cmd) =>
-        cmd.prefix.startsWith(value),
-      );
-      setActiveSuggestion(
-        matchingSuggestionIndex >= 0 ? matchingSuggestionIndex : -1,
-      );
-    } else {
-      setShowCommandPalette(false);
-    }
-  }, [value, commands]);
-
   useEffect(() => {
     if (!embedded) return;
     const handleMouseMove = (e: MouseEvent) => {
@@ -257,7 +260,8 @@ export function AnimatedAIChat({
         !commandPaletteRef.current.contains(target) &&
         !commandButton?.contains(target)
       ) {
-        setShowCommandPalette(false);
+        setPaletteDismissed(true);
+        setPaletteForced(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -270,7 +274,8 @@ export function AnimatedAIChat({
     const next = selected.prompt ?? `${selected.prefix} `;
     setValue(next);
     setValidationError(null);
-    setShowCommandPalette(false);
+    setPaletteDismissed(true);
+    setPaletteForced(false);
     adjustHeight();
   };
 
@@ -308,7 +313,8 @@ export function AnimatedAIChat({
         if (activeSuggestion >= 0) applyCommand(activeSuggestion);
       } else if (e.key === "Escape") {
         e.preventDefault();
-        setShowCommandPalette(false);
+        setPaletteDismissed(true);
+        setPaletteForced(false);
       }
       return;
     }
@@ -483,7 +489,13 @@ export function AnimatedAIChat({
               data-command-button
               onClick={(e) => {
                 e.stopPropagation();
-                setShowCommandPalette((prev) => !prev);
+                if (showCommandPalette) {
+                  setPaletteDismissed(true);
+                  setPaletteForced(false);
+                } else {
+                  setPaletteDismissed(false);
+                  setPaletteForced(true);
+                }
               }}
               whileTap={{ scale: 0.94 }}
               className={cn(

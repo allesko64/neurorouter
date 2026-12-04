@@ -1,12 +1,7 @@
 'use client'
 
+import type { FeatureContribution } from '@/data/routing-presets'
 import { cn } from '@/lib/utils'
-
-export type FeatureContribution = {
-  name: string
-  contribution: number
-  value?: number
-}
 
 type FeatureContributionChartProps = {
   features: FeatureContribution[]

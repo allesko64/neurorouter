@@ -53,14 +53,4 @@ export const capabilities: Capability[] = [
       "Replayable benchmark curves without extra API spend",
     ],
   },
-  {
-    id: "learn",
-    title: "Learns when unsure",
-    body: "An optional bandit only adjusts uncertain table matches — risk floor stays above it.",
-    points: [
-      "YAML rules stay primary; bandit only on rule uncertain",
-      "Reward ≈ quality − cost; feedback updates the policy",
-      "Risk-flagged asks always stay on Route 3",
-    ],
-  },
 ];

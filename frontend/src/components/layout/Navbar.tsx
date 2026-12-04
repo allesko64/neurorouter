@@ -35,10 +35,7 @@ export function Navbar() {
       : "hero";
 
   useEffect(() => {
-    if (!onLanding) {
-      setOverHero(false);
-      return;
-    }
+    if (!onLanding) return;
 
     const update = () => {
       const hero = document.getElementById("product");

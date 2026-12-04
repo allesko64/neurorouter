@@ -22,6 +22,7 @@ import {
 } from "@/data/routing-presets";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { validateQuery } from "@/lib/input-validation";
+import Link from "next/link";
 
 type RunMode = "idle" | "running" | "done" | "error";
 type ApiMode = "checking" | "live" | "offline";
@@ -559,13 +560,13 @@ export function DemoWorkbench() {
             >
               Locked eval: ~105% of always-large accuracy at ~81% of always-large
               cost. Open{" "}
-              <a
+              <Link
                 className="font-semibold underline-offset-2 hover:underline"
                 style={{ color: "#7dd3fc" }}
                 href="/#evaluations"
               >
                 Evaluations
-              </a>{" "}
+              </Link>{" "}
               for the full charts.
             </p>
           </section>

@@ -208,7 +208,7 @@ sequenceDiagram
 
 | Layer | Choices |
 |---|---|
-| **Frontend** | Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Three.js (hero) · @xyflow · custom chart kit · shadcn/Base UI |
+| **Frontend** | Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · Three.js (hero) · custom chart kit · shadcn/Base UI |
 | **Backend** | Python 3.11 · FastAPI · Uvicorn · Pydantic · asyncio · WebSockets / SSE |
 | **Routing brain** | sentence-transformers · scikit-learn · YAML decision table · joblib artifacts |
 | **Models** | LiteLLM → Groq (small) · Mistral (medium / verifier) · OpenAI (large) |

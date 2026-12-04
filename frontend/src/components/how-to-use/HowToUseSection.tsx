@@ -71,13 +71,29 @@ function CopyInstallButton() {
   )
 }
 
+const panelClass =
+  'flex h-full min-w-0 flex-col rounded-[18px] border border-border bg-background-soft p-4 shadow-[var(--shadow-sm)] sm:p-5'
+
 export function HowToUseSection() {
   return (
     <SectionContainer id="how-to-use" className="bg-background">
-      <div className="grid min-w-0 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
-        <div className="order-2 min-w-0 space-y-4 lg:order-1">
+      <div className="mb-8 max-w-2xl sm:mb-10">
+        <p className="eyebrow">How to use</p>
+        <h2 className="mt-3 text-2xl break-words sm:text-3xl md:text-4xl">
+          Install the package. Route with your keys.
+        </h2>
+        <p className="mt-4 text-text-muted">
+          NeuroRoute ships as the PyPI package{' '}
+          <span className="font-medium text-text">neuroroute</span>.
+          Install it, drop in your provider API keys, and serve an OpenAI-compatible
+          endpoint — or call the Python API directly.
+        </p>
+      </div>
+
+      <div className="grid min-w-0 items-stretch gap-5 sm:gap-6 lg:grid-cols-2">
+        <div className={cn(panelClass, 'order-2 lg:order-1')}>
           <div
-            className="how-to-terminal max-w-full min-w-0 overflow-hidden rounded-[18px] p-1.5 shadow-[var(--shadow-md)]"
+            className="how-to-terminal max-w-full min-w-0 flex-1 overflow-hidden rounded-[14px] p-1.5"
             style={{
               background:
                 'linear-gradient(165deg, #0f172a 0%, #111827 55%, #0b1220 100%)',
@@ -101,47 +117,19 @@ export function HowToUseSection() {
             />
           </div>
 
-          <CodeBlock
-            className="w-full max-w-full"
-            code={SDK_CODE}
-            filename="route_with_openai.py"
-            language="python"
-            highlightLines={[3, 4]}
-          />
+          <div className="mt-4 min-w-0">
+            <CodeBlock
+              className="w-full max-w-full"
+              code={SDK_CODE}
+              filename="route_with_openai.py"
+              language="python"
+              highlightLines={[3, 4]}
+            />
+          </div>
         </div>
 
-        <div className="order-1 min-w-0 lg:order-2 lg:pt-2">
-          <p className="eyebrow">How to use</p>
-          <h2 className="mt-3 text-2xl break-words sm:text-3xl md:text-4xl">
-            Install the package. Route with your keys.
-          </h2>
-          <p className="mt-4 max-w-prose text-text-muted">
-            NeuroRoute ships as the PyPI package{' '}
-            <span className="font-medium text-text">neuroroute</span>.
-            Install it, drop in your provider API keys, and serve an OpenAI-compatible
-            endpoint — or call the Python API directly.
-          </p>
-
-          <aside className="mt-5 rounded-[var(--radius-md)] border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-text-muted">
-            <p className="font-semibold text-text">Built & published for this entry</p>
-            <p className="mt-1.5">
-              The PyPI project{' '}
-              <a
-                href={PYPI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-primary underline-offset-2 hover:underline"
-              >
-                neuroroute
-              </a>{' '}
-              is <span className="font-medium text-text">this</span> NEURO codebase
-              (SNH&apos;26 · AI Track · Challenge AI-02 · solo) — not an unrelated
-              third-party package. Same router you see in the demo, installable with{' '}
-              <code className="break-all text-text">pip install &quot;neuroroute[server]&quot;</code>.
-            </p>
-          </aside>
-
-          <div className="mt-8 min-w-0 space-y-3">
+        <div className={cn(panelClass, 'order-1 lg:order-2')}>
+          <div className="min-w-0 space-y-3">
             <p className="text-xs font-semibold tracking-[0.08em] text-text-muted uppercase">
               Install
             </p>
@@ -180,28 +168,32 @@ export function HowToUseSection() {
             </li>
           </ol>
 
-          <div className="mt-8 rounded-[var(--radius-md)] border border-border bg-background-soft px-4 py-4">
+          <div className="mt-8 rounded-[var(--radius-md)] border border-border bg-white px-4 py-4">
             <p className="text-xs font-semibold tracking-[0.08em] text-text-muted uppercase">
               Learning bandit
             </p>
+            <p className="mt-2 text-sm font-medium text-text">
+              A bandit is a small learner that tries options, remembers what worked,
+              and slowly picks better ones next time.
+            </p>
             <p className="mt-2 text-sm text-text-muted">
-              When the decision table is <span className="font-medium text-text">unsure</span>{' '}
-              (rule <code className="text-text">uncertain</code>), an optional bandit may
-              choose between the base route and one step up — reward ≈ quality − cost.
-              Risk-flagged prompts stay on Route 3; the bandit cannot under-route them.
+              In NeuroRoute it only runs when the decision table matches rule{' '}
+              <code className="text-text">uncertain</code>. It chooses between the
+              base route and one step up using reward ≈ quality − cost (epsilon-greedy).
+              The risk floor stays above it — risk-flagged prompts always stay on Route 3.
               Enable with <code className="text-text">bandit.enabled: true</code> in{' '}
               <code className="break-all text-text">neuroroute.yaml</code>.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap">
             <a
               href={PYPI_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] border border-border bg-white px-4 text-sm font-semibold text-text transition-[transform,box-shadow] duration-[var(--motion-fast)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] sm:w-auto"
             >
-              View my package on PyPI
+              View on PyPI
               <ExternalLink className="size-4 text-text-muted" aria-hidden />
             </a>
             <a
