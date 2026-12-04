@@ -48,9 +48,19 @@ export const capabilities: Capability[] = [
     title: "Explainable decisions",
     body: "Every response carries the matched rule, signals, confidence, and router overhead.",
     points: [
-      "Why-this-route panel on each request",
+      "Why-this-route panel with feature contribution bars",
       "x-neuroroute-* style metadata for operators",
       "Replayable benchmark curves without extra API spend",
+    ],
+  },
+  {
+    id: "learn",
+    title: "Learns when unsure",
+    body: "An optional bandit only adjusts uncertain table matches — risk floor stays above it.",
+    points: [
+      "YAML rules stay primary; bandit only on rule uncertain",
+      "Reward ≈ quality − cost; feedback updates the policy",
+      "Risk-flagged asks always stay on Route 3",
     ],
   },
 ];

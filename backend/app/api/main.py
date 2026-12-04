@@ -44,6 +44,68 @@ def _default_cors_origins() -> list[str]:
     return [o.strip() for o in raw.split(",") if o.strip()]
 
 
+def _backend_root() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def _load_bandit_for_api() -> None:
+    """Load stretch-S3 bandit settings for the website/demo API.
+
+    Reads ``bandit:`` from ``config/neuroroute.yaml`` (or ``NEUROROUTE_CONFIG``).
+    ``NEUROROUTE_BANDIT_ENABLED=true|false`` overrides the YAML flag so Render
+    can flip it without a rebuild.
+    """
+    import yaml
+
+    from app.planner.bandit import BanditConfig, set_bandit_config
+
+    cfg_path = Path(
+        os.getenv("NEUROROUTE_CONFIG")
+        or (_backend_root() / "config" / "neuroroute.yaml")
+    )
+    raw: dict[str, Any] = {}
+    if cfg_path.exists():
+        with cfg_path.open(encoding="utf-8") as f:
+            loaded = yaml.safe_load(f) or {}
+        if isinstance(loaded, dict):
+            raw = loaded
+
+    bandit_raw = raw.get("bandit") if isinstance(raw.get("bandit"), dict) else {}
+    cfg = BanditConfig.from_mapping(bandit_raw)
+
+    env_flag = os.getenv("NEUROROUTE_BANDIT_ENABLED")
+    if env_flag is not None and env_flag.strip() != "":
+        cfg = BanditConfig(
+            enabled=env_flag.strip().lower() in {"1", "true", "yes", "on"},
+            state_path=cfg.state_path,
+            cost_weight=cfg.cost_weight,
+            cost_ref_usd=cfg.cost_ref_usd,
+            epsilon=cfg.epsilon,
+            seed=cfg.seed,
+        )
+
+    if cfg.state_path is not None and not cfg.state_path.is_absolute():
+        cfg = BanditConfig(
+            enabled=cfg.enabled,
+            state_path=(_backend_root() / cfg.state_path).resolve(),
+            cost_weight=cfg.cost_weight,
+            cost_ref_usd=cfg.cost_ref_usd,
+            epsilon=cfg.epsilon,
+            seed=cfg.seed,
+        )
+    elif cfg.enabled and cfg.state_path is None:
+        cfg = BanditConfig(
+            enabled=cfg.enabled,
+            state_path=(_backend_root() / "data" / "bandit_state.json").resolve(),
+            cost_weight=cfg.cost_weight,
+            cost_ref_usd=cfg.cost_ref_usd,
+            epsilon=cfg.epsilon,
+            seed=cfg.seed,
+        )
+
+    set_bandit_config(cfg)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     load_dotenv(_repo_root() / ".env")
@@ -51,6 +113,13 @@ async def lifespan(app: FastAPI):
     store = RequestStore(db_path) if db_path else get_store()
     set_store(store)
     app.state.store = store
+    try:
+        _load_bandit_for_api()
+    except Exception:
+        # Bandit is optional stretch — never block the demo API on bad config.
+        from app.planner.bandit import BanditConfig, set_bandit_config
+
+        set_bandit_config(BanditConfig(enabled=False))
     yield
     set_answer_provider(None)
     try:
@@ -116,6 +185,17 @@ def create_app(*, provider: Any | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+        record = store.get(body.request_id)
+        if record is not None:
+            from app.planner.bandit import apply_feedback_update
+
+            apply_feedback_update(
+                rule=record.rule,
+                route_chosen=record.route_chosen,
+                cost_usd=float(record.cost_usd or 0.0),
+                rating=body.rating,
+                risk=record.risk,
+            )
         return FeedbackResponse(feedback=fb.to_dict())
 
     @app.websocket("/route/stream")

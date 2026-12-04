@@ -76,19 +76,19 @@ function CodeBlock({
     <figure
       data-slot="agent-code-block"
       className={cn(
-        'overflow-hidden rounded-[16px] bg-card font-sans text-sm font-[450] tracking-[-0.05px] text-muted-foreground shadow-card',
+        'max-w-full min-w-0 overflow-hidden rounded-[16px] bg-card font-sans text-sm font-[450] tracking-[-0.05px] text-muted-foreground shadow-card',
         className,
       )}
       {...props}
     >
-      <figcaption className="flex h-10 items-center gap-2 px-3 metadata-label">
+      <figcaption className="metadata-label flex h-10 min-w-0 items-center gap-2 px-3">
         {(/\.tsx?$/i.test(filename ?? '') || ['ts', 'tsx', 'typescript'].includes(language)) && (
           <TypeScriptIcon aria-hidden="true" className="size-4 shrink-0 text-[#3178c6]" />
         )}
-        <span className="min-w-0 truncate text-[13px]">{filename ?? language}</span>
+        <span className="min-w-0 flex-1 truncate text-[13px]">{filename ?? language}</span>
         <Button
           aria-label="Copy code"
-          className="ml-auto"
+          className="ml-auto shrink-0"
           onClick={copyCode}
           size="icon-xs"
           type="button"
@@ -102,8 +102,11 @@ function CodeBlock({
       </figcaption>
       <Highlight code={code.trim()} language={syntaxLanguage} theme={codeTheme}>
         {({ getLineProps, getTokenProps, style, tokens }) => (
-          <pre className="overflow-x-auto pb-4 font-mono text-[13px] leading-6" style={style}>
-            <code>
+          <pre
+            className="max-w-full overflow-x-auto overscroll-x-contain pb-4 font-mono text-[12px] leading-6 sm:text-[13px]"
+            style={style}
+          >
+            <code className="block min-w-0">
               {tokens.map((line, lineIndex) => {
                 const lineNumber = lineIndex + 1
 
@@ -111,7 +114,7 @@ function CodeBlock({
                   <span
                     {...getLineProps({ line })}
                     className={cn(
-                      'block min-w-max px-4',
+                      'block w-max min-w-full px-3 sm:px-4',
                       highlightedLines.has(lineNumber) && 'bg-foreground/[0.045]',
                     )}
                     key={lineIndex}
@@ -119,7 +122,7 @@ function CodeBlock({
                     {showLineNumbers && (
                       <span
                         aria-hidden="true"
-                        className="mr-5 inline-block w-4 text-right text-muted-foreground/55 select-none"
+                        className="mr-3 inline-block w-4 text-right text-muted-foreground/55 select-none sm:mr-5"
                       >
                         {lineNumber}
                       </span>

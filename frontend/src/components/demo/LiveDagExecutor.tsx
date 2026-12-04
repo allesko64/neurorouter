@@ -69,11 +69,11 @@ export function LiveDagExecutor({ statuses, timings }: LiveDagExecutorProps) {
 
   return (
     <aside
-      className="rounded-2xl border border-white/10 bg-[#0b1a36]/85 p-4 shadow-[0_16px_40px_-28px_rgba(2,6,23,0.9)] backdrop-blur-xl sm:p-5"
+      className="min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1a36]/85 p-4 shadow-[0_16px_40px_-28px_rgba(2,6,23,0.9)] backdrop-blur-xl sm:p-5"
       style={{ color: "#e2e8f0" }}
     >
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-        <div>
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div className="min-w-0">
           <p
             className="text-xs font-semibold tracking-[0.1em] uppercase"
             style={{ color: "#94a3b8" }}
@@ -92,18 +92,20 @@ export function LiveDagExecutor({ statuses, timings }: LiveDagExecutorProps) {
         </p>
       </div>
 
-      <TreeNav
-        className="w-full"
-        items={items}
-        activeHref={activeHref}
-        followHover
-        accent={accent}
-        onSelect={(_item, event) => {
-          event.preventDefault();
-        }}
-      />
+      <div className="min-w-0 overflow-x-auto overscroll-x-contain">
+        <TreeNav
+          className="w-full min-w-[16rem]"
+          items={items}
+          activeHref={activeHref}
+          followHover
+          accent={accent}
+          onSelect={(_item, event) => {
+            event.preventDefault();
+          }}
+        />
+      </div>
 
-      <div className="mt-4 rounded-xl border border-white/10 bg-[#020617]/55 p-4">
+      <div className="mt-4 min-w-0 rounded-xl border border-white/10 bg-[#020617]/55 p-3 sm:p-4">
         <p
           className="text-xs font-semibold tracking-[0.08em] uppercase"
           style={{ color: "#94a3b8" }}
@@ -119,13 +121,13 @@ export function LiveDagExecutor({ statuses, timings }: LiveDagExecutorProps) {
               return (
                 <li
                   key={id}
-                  className="flex items-start justify-between gap-3 text-sm"
+                  className="flex min-w-0 flex-col gap-1 text-sm sm:flex-row sm:items-start sm:justify-between sm:gap-3"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-medium" style={{ color: "#f1f5f9" }}>
                       {meta.label}
                     </p>
-                    <p className="text-xs" style={{ color: "#94a3b8" }}>
+                    <p className="text-xs break-words" style={{ color: "#94a3b8" }}>
                       {meta.hint}
                     </p>
                   </div>

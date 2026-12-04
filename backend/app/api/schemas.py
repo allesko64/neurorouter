@@ -41,6 +41,10 @@ class RouteResponse(BaseModel):
     edges: list[dict[str, Any]] = Field(default_factory=list)
     error: str | None = None
     overhead_ms: float = 0.0
+    # Stretch S2 — feature contributions for the why-this-route chart
+    top_features: list[dict[str, Any]] = Field(default_factory=list)
+    difficulty: float | None = None
+    risk: int | None = None
 
 
 class BenchmarkRunRequest(BaseModel):

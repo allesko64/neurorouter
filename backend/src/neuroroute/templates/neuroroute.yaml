@@ -96,6 +96,15 @@ confidence:
   max_escalations: 2
   verifier_retries: 2
 
+# Stretch S3 — bandit only runs when the table matches rule "uncertain"
+bandit:
+  enabled: false
+  state_path: data/bandit_state.json
+  cost_weight: 0.5
+  cost_ref_usd: 0.01
+  epsilon: 0.12
+  seed: 7
+
 risk_keywords_replace: false
 risk_keywords:
   - liability

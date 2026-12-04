@@ -13,6 +13,8 @@ Never put API key **values** in YAML — only the **env var names**.
 | `thresholds` | Difficulty bands for the planner |
 | `rules` | Route policy rules (risk floor, etc.) |
 | `confidence` | Escalation threshold and weights |
+| `bandit` | Stretch S3 learning router (`enabled`, `epsilon`, `cost_weight`, …). Only acts when rule is `uncertain`; off = exact table behaviour |
+| `NEUROROUTE_BANDIT_ENABLED` | Env override for the demo/website API (`true`/`false`). Wins over YAML `bandit.enabled` |
 | `risk_keywords` | Extra risk keywords (merged unless `risk_keywords_replace: true`) |
 
 See the starter file written by `neuroroute init`.

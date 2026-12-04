@@ -47,6 +47,23 @@ def _route_payload(
         nodes = [n.to_dict() for n in graph.nodes]
         edges = [e.to_dict() for e in graph.edges]
 
+    top_features = list(record.top_features or [])
+    if (
+        not top_features
+        and decision is not None
+        and decision.signals is not None
+        and decision.signals.top_features
+    ):
+        top_features = list(decision.signals.top_features)
+
+    difficulty = record.difficulty
+    risk = record.risk
+    if decision is not None and decision.signals is not None:
+        if difficulty is None:
+            difficulty = float(decision.signals.difficulty)
+        if risk is None:
+            risk = int(decision.signals.risk)
+
     return {
         "answer": record.answer if run is None else run.answer,
         "route": record.route_chosen if run is None else run.final_route,
@@ -61,6 +78,9 @@ def _route_payload(
         "edges": edges,
         "error": record.error,
         "overhead_ms": float(record.overhead_ms),
+        "top_features": top_features,
+        "difficulty": difficulty,
+        "risk": risk,
     }
 
 

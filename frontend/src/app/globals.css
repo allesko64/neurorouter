@@ -547,12 +547,19 @@ select {
   --syntax-number: #fdba74;
   --syntax-property: #7dd3fc;
   --syntax-punctuation: #94a3b8;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .how-to-terminal [data-slot="agent-code-block"] {
   color: var(--muted-foreground);
+  max-width: 100%;
 }
 
 .how-to-terminal .metadata-label {
   border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+#how-to-use [data-slot="agent-code-block"] pre {
+  -webkit-overflow-scrolling: touch;
 }

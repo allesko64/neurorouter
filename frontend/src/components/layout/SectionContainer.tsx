@@ -20,9 +20,15 @@ export function SectionContainer({
   return (
     <Tag
       id={id}
-      className={[padded ? "section-pad" : "", className].filter(Boolean).join(" ")}
+      className={[padded ? "section-pad" : "", "min-w-0", className]
+        .filter(Boolean)
+        .join(" ")}
     >
-      <div className={["container-page", innerClassName].filter(Boolean).join(" ")}>
+      <div
+        className={["container-page", "min-w-0", innerClassName]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {children}
       </div>
     </Tag>

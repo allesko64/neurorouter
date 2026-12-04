@@ -29,6 +29,12 @@ export type PipelineStep = {
   caption: string;
 };
 
+export type FeatureContribution = {
+  name: string;
+  contribution: number;
+  value?: number;
+};
+
 export type RoutingPreset = {
   id: string;
   label: string;
@@ -41,6 +47,8 @@ export type RoutingPreset = {
     risk: 0 | 1;
     uncertain?: boolean;
   };
+  /** Offline demo contributions — ranked like the live estimator log. */
+  topFeatures: FeatureContribution[];
   usesRag: boolean;
   usesVerifier: boolean;
   escalates: boolean;
@@ -60,6 +68,13 @@ export const routingPresets: RoutingPreset[] = [
     route: 1,
     reason: "Low difficulty and no risk flag → Route 1 (small).",
     signals: { difficulty: "low", risk: 0 },
+    topFeatures: [
+      { name: "qtype_what", contribution: -0.18, value: 1 },
+      { name: "length_norm", contribution: -0.12, value: 0.08 },
+      { name: "embedding", contribution: -0.09, value: 1 },
+      { name: "is_wh_question", contribution: -0.04, value: 1 },
+      { name: "has_math", contribution: 0.01, value: 0 },
+    ],
     usesRag: false,
     usesVerifier: false,
     escalates: false,
@@ -89,6 +104,13 @@ export const routingPresets: RoutingPreset[] = [
     route: 2,
     reason: "Medium difficulty → Route 2 (medium + RAG when context helps).",
     signals: { difficulty: "medium", risk: 0 },
+    topFeatures: [
+      { name: "embedding", contribution: 0.22, value: 1 },
+      { name: "n_entities_norm", contribution: 0.11, value: 0.4 },
+      { name: "length_norm", contribution: 0.08, value: 0.35 },
+      { name: "qtype_how", contribution: 0.06, value: 1 },
+      { name: "domain_science", contribution: 0.04, value: 1 },
+    ],
     usesRag: true,
     usesVerifier: false,
     escalates: false,
@@ -127,6 +149,13 @@ export const routingPresets: RoutingPreset[] = [
     route: 3,
     reason: "Hard difficulty → Route 3 (large + verifier).",
     signals: { difficulty: "hard", risk: 0 },
+    topFeatures: [
+      { name: "has_math", contribution: 0.31, value: 1 },
+      { name: "domain_math", contribution: 0.24, value: 1 },
+      { name: "embedding", contribution: 0.19, value: 1 },
+      { name: "has_digits", contribution: 0.07, value: 1 },
+      { name: "length_norm", contribution: 0.05, value: 0.42 },
+    ],
     usesRag: false,
     usesVerifier: true,
     escalates: false,
@@ -163,6 +192,13 @@ export const routingPresets: RoutingPreset[] = [
     reason:
       "Difficulty sits in the uncertain band → policy routes up (default 1 → 2).",
     signals: { difficulty: "uncertain", risk: 0, uncertain: true },
+    topFeatures: [
+      { name: "embedding", contribution: 0.14, value: 1 },
+      { name: "qtype_other", contribution: 0.09, value: 1 },
+      { name: "length_norm", contribution: 0.06, value: 0.28 },
+      { name: "avg_word_len_norm", contribution: -0.03, value: 0.45 },
+      { name: "has_math", contribution: -0.02, value: 0 },
+    ],
     usesRag: false,
     usesVerifier: false,
     escalates: true,
@@ -208,6 +244,13 @@ export const routingPresets: RoutingPreset[] = [
     route: 3,
     reason: "Risk flag set → Route 3 regardless of budget (risk floor).",
     signals: { difficulty: "medium", risk: 1 },
+    topFeatures: [
+      { name: "domain_legal", contribution: 0.28, value: 1 },
+      { name: "embedding", contribution: 0.16, value: 1 },
+      { name: "n_entities_norm", contribution: 0.1, value: 0.5 },
+      { name: "length_norm", contribution: 0.07, value: 0.4 },
+      { name: "qtype_what", contribution: 0.03, value: 0 },
+    ],
     usesRag: false,
     usesVerifier: true,
     escalates: false,

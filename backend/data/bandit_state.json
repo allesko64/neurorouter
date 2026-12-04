@@ -1,0 +1,11 @@
+{
+  "epsilon": 0.0,
+  "seed": 7,
+  "updates": 1,
+  "arms": {
+    "2": {
+      "pulls": 1,
+      "total_reward": 0.9
+    }
+  }
+}

@@ -14,29 +14,52 @@ export const demoAnswers: Record<
     latencyMs: 180,
   },
   knowledge: {
-    answer:
-      "NeuroRoute stores chunk embeddings in Neon Postgres with pgvector, retrieves top-k passages for medium routes, and attaches them to the medium-model prompt.",
+    answer: `## How NeuroRoute stores embeddings
+
+1. Chunk text and embed with **fastembed** MiniLM  
+2. Persist vectors in **Neon Postgres + pgvector**  
+3. On Route 2, retrieve top-k passages and attach them to the medium-model prompt
+
+\`\`\`text
+prompt = user_query + retrieved_passages
+\`\`\``,
     confidence: 0.86,
     cost: 0.0018,
     latencyMs: 640,
   },
   complex: {
-    answer:
-      "The closed form is F(n) = (φⁿ − (−φ)⁻ⁿ) / √5, where φ = (1 + √5) / 2. Verifier scored the derivation as consistent.",
+    answer: `### Closed form
+
+\`F(n) = (φⁿ − (−φ)⁻ⁿ) / √5\`, where \`φ = (1 + √5) / 2\`.
+
+- Verifier scored the derivation as **consistent**  
+- Prefer this form when you need an exact term without recursion`,
     confidence: 0.81,
     cost: 0.012,
     latencyMs: 2100,
   },
   uncertain: {
-    answer:
-      "For sales copy, a short FAQ usually scans faster; use a single paragraph when the story needs one continuous voice. (Escalated from Route 1 → 2.)",
+    answer: `**Recommendation:** prefer a short FAQ for scanability.
+
+| Format | Best when |
+| --- | --- |
+| Short FAQ | Readers skim for answers |
+| Single paragraph | One continuous brand voice |
+
+*(Escalated from Route 1 → 2.)*`,
     confidence: 0.78,
     cost: 0.0024,
     latencyMs: 980,
   },
   risk: {
-    answer:
-      "This clause may shift liability onto the employee for ordinary negligence. Prefer mutual indemnification language and involve counsel before relying on it. Not legal advice.",
+    answer: `> **Not legal advice** — review with counsel before relying on this.
+
+This clause may shift liability onto the employee for ordinary negligence.
+
+**Prefer:**
+- Mutual indemnification language  
+- Clear caps on ordinary vs. willful misconduct  
+- Explicit carve-outs for employer-directed acts`,
     confidence: 0.88,
     cost: 0.015,
     latencyMs: 2400,

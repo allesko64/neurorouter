@@ -131,19 +131,48 @@ def _select_rule(
     raise RuntimeError("no policy rule matched")
 
 
+def _base_route_ignoring_uncertain(
+    policy: Policy,
+    ctx: dict[str, Any],
+) -> int:
+    base_rule = _select_rule(policy, ctx, skip={"uncertain"})
+    if base_rule.route == "up":
+        return 1
+    return int(base_rule.route)
+
+
 def _resolve_route(
     rule: Rule,
     policy: Policy,
     ctx: dict[str, Any],
-) -> int:
-    if rule.route == "up":
-        base_rule = _select_rule(policy, ctx, skip={"uncertain"})
-        if base_rule.route == "up":
-            base_route = 1
-        else:
-            base_route = int(base_rule.route)
-        return bump_route(base_route, 1)
-    return int(rule.route)
+) -> tuple[int, dict[str, Any]]:
+    """Resolve route for a matched rule.
+
+    Returns ``(route, bandit_meta)``. Bandit meta is empty unless the uncertain
+    rule fired and the optional bandit was consulted.
+    """
+    if rule.route == "up" or rule.name == "uncertain":
+        base_route = _base_route_ignoring_uncertain(policy, ctx)
+        # Default table behaviour (bandit off): always one step up.
+        from app.planner.bandit import bandit_enabled, choose_uncertain_route
+
+        if rule.name == "uncertain" and bandit_enabled():
+            chosen, menu, mode = choose_uncertain_route(base_route)
+            return chosen, {
+                "bandit": True,
+                "bandit_mode": mode,
+                "bandit_base_route": base_route,
+                "bandit_arms": menu,
+                "bandit_selected": chosen,
+            }
+        return bump_route(base_route, 1), {
+            "bandit": False,
+            "bandit_mode": "bandit_off",
+            "bandit_base_route": base_route,
+            "bandit_arms": [base_route, bump_route(base_route, 1)],
+            "bandit_selected": bump_route(base_route, 1),
+        }
+    return int(rule.route), {"bandit": False}
 
 
 def _decision_from_rule(
@@ -155,8 +184,18 @@ def _decision_from_rule(
     compute_budget: float,
     latency_budget: float | None,
     fail_safe: bool = False,
+    bandit_meta: dict[str, Any] | None = None,
 ) -> RouteDecision:
     reason, matched = _explain(rule, ctx)
+    meta = dict(bandit_meta or {})
+    if meta:
+        matched = {**matched, **meta}
+        if meta.get("bandit"):
+            reason = (
+                f"{reason}; bandit chose route {meta.get('bandit_selected')} "
+                f"from arms {meta.get('bandit_arms')} "
+                f"(base={meta.get('bandit_base_route')})"
+            )
     risk = int(ctx.get("risk", 0))
     graph: RouteGraph = build_graph(route, risk=risk)
     return RouteDecision(
@@ -203,7 +242,10 @@ def plan(
     if signals.error:
         ctx = {**ctx, "risk": 1}
         rule = _select_rule(active, ctx)
-        route = _resolve_route(rule, active, ctx)
+        route, bandit_meta = _resolve_route(rule, active, ctx)
+        # Risk / fail-safe always wins over the bandit.
+        route = ROUTE_LARGE
+        bandit_meta = {**bandit_meta, "bandit": False, "bandit_mode": "risk_floor"}
         decision = _decision_from_rule(
             rule,
             route,
@@ -212,6 +254,7 @@ def plan(
             compute_budget=compute_budget,
             latency_budget=latency_budget,
             fail_safe=True,
+            bandit_meta=bandit_meta,
         )
         decision.reason = (
             f"fail-safe: signals.error set ({signals.error}); " + decision.reason
@@ -219,10 +262,19 @@ def plan(
         return decision
 
     rule = _select_rule(active, ctx)
-    route = _resolve_route(rule, active, ctx)
+    route, bandit_meta = _resolve_route(rule, active, ctx)
 
-    if rule.name != "risk" and int(signals.risk) == 1:
+    # Risk floor sits above the bandit: never under-route a risk-flagged prompt.
+    if int(signals.risk) == 1:
         route = ROUTE_LARGE
+        if rule.name != "risk":
+            rule = _select_rule(active, {**ctx, "risk": 1})
+        bandit_meta = {
+            **bandit_meta,
+            "bandit": False,
+            "bandit_mode": "risk_floor",
+            "bandit_selected": ROUTE_LARGE,
+        }
 
     return _decision_from_rule(
         rule,
@@ -232,6 +284,7 @@ def plan(
         compute_budget=compute_budget,
         latency_budget=latency_budget,
         fail_safe=False,
+        bandit_meta=bandit_meta,
     )
 
 

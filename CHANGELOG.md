@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Stretch S2: why-this-route feature contribution bars on `/demo`; `/route` returns `top_features` matching the request log.
+- Stretch S3: optional learning bandit for `uncertain` planner decisions only (risk floor above bandit; `bandit.enabled` off = legacy table behaviour). Feedback updates the bandit; `python -m bench.bandit_sim` runs a 300-request cost plot.
+
 ## 0.17.0
 
 - CLI: `neuroroute init`, `serve`, `bench`, `train`

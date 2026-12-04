@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   ArrowUpRight,
+  BrainCircuit,
   CircleDollarSign,
   Route,
   Scale,
@@ -18,6 +19,7 @@ const ICONS = {
   quality: ArrowUpRight,
   risk: ShieldAlert,
   explain: Scale,
+  learn: BrainCircuit,
 } as const;
 
 function Rise({

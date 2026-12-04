@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { FeatureContributionChart } from "@/components/demo/FeatureContributionChart";
 import { LiveDagExecutor } from "@/components/demo/LiveDagExecutor";
+import { MarkdownAnswer } from "@/components/demo/MarkdownAnswer";
 import { emptyGraphStatuses, GRAPH_NODES } from "@/components/demo/RouteGraph";
 import { AnimatedAIChat } from "@/components/ui/animated-ai-chat";
 import {
@@ -13,6 +15,7 @@ import {
   type DemoPresetId,
 } from "@/data/demo";
 import {
+  type FeatureContribution,
   type NodeStatus,
   type PipelineNodeId,
   type RoutingPreset,
@@ -34,6 +37,7 @@ type ResultState = {
   escalations: number;
   overheadMs: number;
   source: "live" | "offline";
+  topFeatures: FeatureContribution[];
 };
 
 function applyStep(
@@ -154,6 +158,7 @@ export function DemoWorkbench() {
               escalations: preset.escalates ? 1 : 0,
               overheadMs: 18 + Math.round((1 - budget) * 12),
               source: "offline",
+              topFeatures: preset.topFeatures ?? [],
             });
             setStatusLine("Done · offline simulation");
           }
@@ -205,6 +210,7 @@ export function DemoWorkbench() {
           overhead_ms?: number;
           error?: string | null;
           nodes?: Array<Record<string, unknown>>;
+          top_features?: FeatureContribution[];
         };
 
         if (data.error) throw new Error(data.error);
@@ -246,6 +252,7 @@ export function DemoWorkbench() {
           escalations: data.escalations ?? 0,
           overheadMs: data.overhead_ms ?? 0,
           source: "live",
+          topFeatures: Array.isArray(data.top_features) ? data.top_features : [],
         });
         setStatusLine("Done · live API");
       } catch (err) {
@@ -298,23 +305,23 @@ export function DemoWorkbench() {
   };
 
   const panel =
-    "rounded-2xl border border-white/10 bg-[#0b1a36]/80 p-5 text-slate-200 shadow-[0_16px_40px_-28px_rgba(2,6,23,0.9)] backdrop-blur-xl";
+    "rounded-2xl border border-white/10 bg-[#0b1a36]/80 p-4 text-slate-200 shadow-[0_16px_40px_-28px_rgba(2,6,23,0.9)] backdrop-blur-xl sm:p-5";
 
   return (
-    <div className="space-y-8 text-slate-200">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+    <div className="min-w-0 space-y-6 text-slate-200 sm:space-y-8">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <p className="text-xs font-semibold tracking-[0.12em] text-slate-400 uppercase">
             Interactive demo
           </p>
           <h1
-            className="mt-2 font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+            className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl"
             style={{ color: "#ffffff" }}
           >
             Route a request
           </h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <p
             className={[
               "rounded-full border px-3 py-1 text-xs font-semibold",
@@ -356,8 +363,10 @@ export function DemoWorkbench() {
         route presets. Budget nudges compute; risk-flagged asks stay on Route 3.
       </p>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(17rem,0.8fr)]">
-        <div className="space-y-4">
+      <div className="grid min-w-0 items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        {/* Left column pieces stay separate so the tall DAG does not stretch
+            a shared row and leave a hole under the budget slider. */}
+        <div className="order-1 min-w-0 space-y-4 lg:col-start-1">
           <AnimatedAIChat
             embedded
             value={text}
@@ -368,9 +377,10 @@ export function DemoWorkbench() {
             title="How should NEURO route this?"
             subtitle="Ask a question or pick a route preset"
             placeholder="Ask NEURO a question…"
+            className="min-w-0"
           />
 
-          <label className="block rounded-2xl border border-white/10 bg-[#0b1a36]/80 p-4 backdrop-blur-xl">
+          <label className="block min-w-0 rounded-2xl border border-white/10 bg-[#0b1a36]/80 p-4 backdrop-blur-xl">
             <div className="flex items-center justify-between gap-3">
               <span
                 className="text-xs font-semibold tracking-[0.08em] uppercase"
@@ -401,7 +411,7 @@ export function DemoWorkbench() {
           </label>
 
           <p
-            className="text-sm"
+            className="text-sm break-words"
             style={{ color: "#94a3b8" }}
             role="status"
             aria-live="polite"
@@ -409,15 +419,21 @@ export function DemoWorkbench() {
             {statusLine}
           </p>
           {error ? (
-            <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+            <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm break-words text-red-200">
               {error}
             </p>
           ) : null}
+        </div>
 
+        <div className="order-2 min-w-0 lg:col-start-2 lg:row-span-2 lg:sticky lg:top-[calc(var(--nav-height)+1rem)] self-start">
+          <LiveDagExecutor statuses={statuses} timings={timings} />
+        </div>
+
+        <div className="order-3 min-w-0 space-y-4 lg:col-start-1">
           <section
             className={
               result
-                ? "rounded-2xl border border-emerald-400/35 bg-emerald-400/10 p-5 text-slate-200 shadow-[0_16px_40px_-28px_rgba(16,185,129,0.45)] backdrop-blur-xl"
+                ? "rounded-2xl border border-emerald-400/35 bg-emerald-400/10 p-4 text-slate-200 shadow-[0_16px_40px_-28px_rgba(16,185,129,0.45)] backdrop-blur-xl sm:p-5"
                 : panel
             }
           >
@@ -429,20 +445,15 @@ export function DemoWorkbench() {
             </p>
             {result ? (
               <>
-                <p
-                  className="mt-3 text-sm leading-relaxed whitespace-pre-wrap"
-                  style={{ color: "#ecfdf5" }}
-                >
-                  {result.answer}
-                </p>
+                <MarkdownAnswer content={result.answer} />
                 <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                  <div>
+                  <div className="min-w-0">
                     <dt style={{ color: "#64748b" }}>Route</dt>
                     <dd className="font-semibold" style={{ color: "#e0f2fe" }}>
                       Route {result.route}
                     </dd>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <dt style={{ color: "#64748b" }}>Confidence</dt>
                     <dd
                       className="font-semibold tabular-nums"
@@ -451,7 +462,7 @@ export function DemoWorkbench() {
                       {(result.confidence * 100).toFixed(0)}%
                     </dd>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <dt style={{ color: "#64748b" }}>Cost</dt>
                     <dd
                       className="font-semibold tabular-nums"
@@ -460,7 +471,7 @@ export function DemoWorkbench() {
                       ${result.cost.toFixed(4)}
                     </dd>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <dt style={{ color: "#64748b" }}>Latency</dt>
                     <dd
                       className="font-semibold tabular-nums"
@@ -488,44 +499,49 @@ export function DemoWorkbench() {
             </p>
             {result ? (
               <dl className="mt-3 space-y-3 text-sm">
-                <div className="flex justify-between gap-3">
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
                   <dt style={{ color: "#64748b" }}>Rule</dt>
-                  <dd className="font-medium" style={{ color: "#7dd3fc" }}>
+                  <dd className="font-medium break-all sm:text-right" style={{ color: "#7dd3fc" }}>
                     {result.rule}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-3">
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
                   <dt style={{ color: "#64748b" }}>Escalations</dt>
                   <dd
-                    className="font-medium tabular-nums"
+                    className="font-medium tabular-nums sm:text-right"
                     style={{ color: "#f1f5f9" }}
                   >
                     {result.escalations}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-3">
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
                   <dt style={{ color: "#64748b" }}>Router overhead</dt>
                   <dd
-                    className="font-medium tabular-nums"
+                    className="font-medium tabular-nums sm:text-right"
                     style={{ color: "#f1f5f9" }}
                   >
                     {Math.round(result.overheadMs)} ms
                   </dd>
                 </div>
-                <div className="flex justify-between gap-3">
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-3">
                   <dt style={{ color: "#64748b" }}>Source</dt>
-                  <dd className="font-medium" style={{ color: "#f1f5f9" }}>
+                  <dd className="font-medium sm:text-right" style={{ color: "#f1f5f9" }}>
                     {result.source === "live" ? "Live API" : "Offline preset"}
                   </dd>
                 </div>
-                <p className="leading-relaxed" style={{ color: "#94a3b8" }}>
+                <p className="leading-relaxed break-words" style={{ color: "#94a3b8" }}>
                   {result.reason}
                 </p>
+                {result.topFeatures.length ? (
+                  <div className="mt-4 border-t border-white/10 pt-4">
+                    <FeatureContributionChart features={result.topFeatures} />
+                  </div>
+                ) : null}
               </dl>
             ) : (
               <p className="mt-3 text-sm" style={{ color: "#94a3b8" }}>
-                Matched rule, signals and escalation detail show up with the
-                answer.
+                Matched rule, feature contribution bars, and escalation detail
+                show up with the answer.
               </p>
             )}
           </section>
@@ -553,10 +569,6 @@ export function DemoWorkbench() {
               for the full charts.
             </p>
           </section>
-        </div>
-
-        <div className="lg:sticky lg:top-[calc(var(--nav-height)+1rem)]">
-          <LiveDagExecutor statuses={statuses} timings={timings} />
         </div>
       </div>
     </div>

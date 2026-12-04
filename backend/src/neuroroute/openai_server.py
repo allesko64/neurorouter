@@ -178,6 +178,22 @@ def create_openai_app(
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         except KeyError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
-        return {"ok": True, "feedback": fb.to_dict()}
+        bandit_update = None
+        record = app.state.store.get(payload.request_id)
+        if record is not None:
+            from app.planner.bandit import apply_feedback_update
+
+            bandit_update = apply_feedback_update(
+                rule=record.rule,
+                route_chosen=record.route_chosen,
+                cost_usd=float(record.cost_usd or 0.0),
+                rating=payload.rating,
+                risk=record.risk,
+            )
+        return {
+            "ok": True,
+            "feedback": fb.to_dict(),
+            "bandit": bandit_update,
+        }
 
     return app

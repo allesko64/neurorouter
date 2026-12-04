@@ -105,6 +105,17 @@ confidence:
   max_escalations: 2
   verifier_retries: 2
 
+# Stretch S3 — learning bandit (only adjusts when rule == uncertain)
+# Website/demo API (uvicorn app.api.main) loads this on startup.
+# Override anytime with env NEUROROUTE_BANDIT_ENABLED=true|false.
+bandit:
+  enabled: true
+  state_path: data/bandit_state.json
+  cost_weight: 0.5
+  cost_ref_usd: 0.01
+  epsilon: 0.12
+  seed: 7
+
 # Extra risk keywords (merged with built-in medical/legal/finance patterns)
 # Set risk_keywords_replace: true to use ONLY this list.
 risk_keywords_replace: false

@@ -333,7 +333,7 @@ export function AnimatedAIChat({
           transition={{ delay: 0.1, duration: 0.45 }}
           className="inline-block"
         >
-          <h2 className="bg-gradient-to-r from-white/95 to-white/45 bg-clip-text pb-1 font-[family-name:var(--font-space-grotesk)] text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
+          <h2 className="bg-gradient-to-r from-white/95 to-white/45 bg-clip-text px-1 pb-1 font-[family-name:var(--font-space-grotesk)] text-xl font-semibold tracking-tight text-transparent break-words sm:text-2xl md:text-3xl">
             {title}
           </h2>
           <motion.div
@@ -467,8 +467,8 @@ export function AnimatedAIChat({
           ) : null}
         </AnimatePresence>
 
-        <div className="flex items-center justify-between gap-4 border-t border-white/[0.06] p-4">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] p-3 sm:gap-4 sm:p-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-2">
             <motion.button
               type="button"
               onClick={handleAttachFile}
@@ -500,7 +500,7 @@ export function AnimatedAIChat({
             </span>
             <span
               className={cn(
-                "text-xs tabular-nums",
+                "text-[11px] tabular-nums sm:text-xs",
                 nearLimit ? "text-amber-300/90" : "text-white/30",
               )}
               aria-live="polite"
@@ -517,7 +517,7 @@ export function AnimatedAIChat({
             whileTap={{ scale: 0.98 }}
             disabled={typing || disabled || !value.trim() || !!validationError}
             className={cn(
-              "flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all",
+              "flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all sm:px-4",
               value.trim() && !validationError
                 ? "bg-white text-[#020617] shadow-lg shadow-sky-400/15"
                 : "bg-white/[0.05] text-white/40",

@@ -12,6 +12,12 @@ export const primaryNav: NavHref[] = [
   { kind: "hash", href: "/#product", label: "Product", sectionId: "product" },
   {
     kind: "hash",
+    href: "/#how-to-use",
+    label: "Package",
+    sectionId: "how-to-use",
+  },
+  {
+    kind: "hash",
     href: "/#evaluations",
     label: "Evaluations",
     sectionId: "evaluations",
@@ -37,6 +43,7 @@ export const primaryCta = {
 
 export const sectionIds = [
   "product",
+  "how-to-use",
   "evaluations",
   "how-it-works",
   "capabilities",

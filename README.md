@@ -12,7 +12,9 @@ SNH'26 · AI Track · Challenge AI-02 · Solo entry
 
 ## Use as a Python package
 
-NeuroRoute is on **PyPI** as [`neuroroute`](https://pypi.org/project/neuroroute/) — install it, use **your** API keys (never ours), and route locally or via an OpenAI-compatible server.
+> **For judges:** the PyPI project [`neuroroute`](https://pypi.org/project/neuroroute/) is **this** NEURO / NeuroRoute codebase (SNH'26 · AI Track · Challenge AI-02 · solo entry). It is **not** an unrelated third-party package — I built and published it from this repo (`pip install "neuroroute[server]"` installs *this* router). Source: [github.com/allesko64/neurorouter](https://github.com/allesko64/neurorouter).
+
+Install it, use **your** API keys (never ours), and route locally or via an OpenAI-compatible server.
 
 ```bash
 pip install "neuroroute[server]"
@@ -49,9 +51,22 @@ client.chat.completions.create(
 | `neuroroute bench data.csv` | Run your own test set |
 | `neuroroute train data.csv` | Retrain the difficulty classifier |
 
+### Learning bandit (stretch S3)
+
+The YAML decision table stays primary. An optional **epsilon-greedy bandit** only runs when the planner matches rule **`uncertain`** (difficulty in the unsure band). It picks between the base route and one step up using reward ≈ quality − cost. **Risk floor stays above the bandit** — risk-flagged prompts always stay on Route 3. Turn it on in config:
+
+```yaml
+bandit:
+  enabled: true
+  cost_weight: 0.5
+  epsilon: 0.12
+```
+
+`bandit.enabled: false` (or omit) = exact legacy table behaviour. Feedback via `POST /feedback` updates the bandit when the original rule was `uncertain`. Sim + cost plot: `python -m bench.bandit_sim`.
+
 **Embeddings:** the router uses a lightweight **fastembed** ONNX build of MiniLM (`all-MiniLM-L6-v2`), not full PyTorch `sentence-transformers`. Chat models (small / medium / large) are whatever you set in YAML.
 
-**PyPI:** https://pypi.org/project/neuroroute/ · Full docs: [`docs/package/QUICKSTART.md`](docs/package/QUICKSTART.md) · [config](docs/package/CONFIG.md) · [OpenAI SDK](docs/package/OPENAI_SDK.md) · [Docker](docs/package/DOCKER.md)
+**PyPI (this project):** https://pypi.org/project/neuroroute/ · Full docs: [`docs/package/QUICKSTART.md`](docs/package/QUICKSTART.md) · [config](docs/package/CONFIG.md) · [OpenAI SDK](docs/package/OPENAI_SDK.md) · [Docker](docs/package/DOCKER.md)
 
 ---
 
@@ -83,8 +98,10 @@ NeuroRoute is built for:
 
 - **Safe routing** — medical / legal / finance language cannot be under-routed by a budget slider
 - **Explainable decisions** — matched YAML rule + signals on every response
+- **Learning when unsure** — optional bandit only adjusts `uncertain` decisions; risk floor never yields
 - **Measurable tradeoffs** — replayable benchmarks, Pareto curve, live confirmation
 - **Demo-ready UX** — landing + interactive `/demo` with live DAG executor
+- **Installable package** — published by this solo entry as [`neuroroute` on PyPI](https://pypi.org/project/neuroroute/)
 
 ---
 

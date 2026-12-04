@@ -186,6 +186,33 @@ def apply_package_config(pkg: PackageConfig) -> Any:
 
         load_estimator(clf_path)
 
+    bandit_raw = pkg.raw.get("bandit")
+    if isinstance(bandit_raw, dict) or "bandit" in pkg.raw:
+        from app.planner.bandit import BanditConfig, set_bandit_config
+
+        cfg = BanditConfig.from_mapping(
+            bandit_raw if isinstance(bandit_raw, dict) else {}
+        )
+        if cfg.state_path is not None and not cfg.state_path.is_absolute():
+            cfg = BanditConfig(
+                enabled=cfg.enabled,
+                state_path=(pkg.path.parent / cfg.state_path).resolve(),
+                cost_weight=cfg.cost_weight,
+                cost_ref_usd=cfg.cost_ref_usd,
+                epsilon=cfg.epsilon,
+                seed=cfg.seed,
+            )
+        elif cfg.enabled and cfg.state_path is None and pkg.log_path is not None:
+            cfg = BanditConfig(
+                enabled=cfg.enabled,
+                state_path=(pkg.log_path.parent / "bandit_state.json").resolve(),
+                cost_weight=cfg.cost_weight,
+                cost_ref_usd=cfg.cost_ref_usd,
+                epsilon=cfg.epsilon,
+                seed=cfg.seed,
+            )
+        set_bandit_config(cfg)
+
     from app.confidence.combine import get_confidence_config as _gconf
 
     return _gconf()

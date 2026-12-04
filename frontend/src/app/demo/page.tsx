@@ -12,7 +12,7 @@ export default function DemoPage() {
   return (
     <PageShell>
       <main className="demo-shell lab-bg">
-        <div className="container-page px-[var(--container-pad-x)] pt-[calc(var(--nav-height)+1.25rem)] pb-[var(--section-pad-y)] sm:pt-[calc(var(--nav-height)+1.75rem)]">
+        <div className="container-page min-w-0 overflow-x-clip pt-[calc(var(--nav-height)+1.25rem)] pb-[var(--section-pad-y)] sm:pt-[calc(var(--nav-height)+1.75rem)]">
           <DemoWorkbench />
         </div>
       </main>
